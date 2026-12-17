@@ -1,0 +1,19 @@
+# Private source texts and generated packs
+private/
+manuscripts/
+packs/
+
+# Local scratch files
+*.local.md
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

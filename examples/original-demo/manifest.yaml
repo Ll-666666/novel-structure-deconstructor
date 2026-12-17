@@ -1,0 +1,18 @@
+# Novel Pack 清单（原创示例）
+pack_version: "0.1"
+book:
+  slug: "ting-bai"
+  title: "停摆"
+  author: "原创示例"
+  language: "zh-CN"
+source:
+  type: "original-example"
+  copyright_note: "本示例为项目原创虚构短篇，随仓库以项目许可证发布；不改编自任何现有作品。"
+  provided_as: "examples/original-demo/source.md"
+deconstruction:
+  layers_done: ["outline"]
+  layers_planned: ["chapters", "scenes", "language", "texture"]
+  schema_versions:
+    outline: "0.1"
+  generated_at: "2026-12-16"
+notes: "用于演示大纲层的输入、证据锚点与可迁移规则粒度。"
