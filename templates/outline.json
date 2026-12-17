@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "book": {
+    "slug": "book-slug",
+    "title": "",
+    "author": "",
+    "language": "zh-CN",
+    "source_type": "full-text",
+    "total_chapters": null,
+    "total_words": null
+  },
+  "premise": {
+    "logline": "",
+    "dramatic_question": "",
+    "theme": "",
+    "counter_theme": "",
+    "reader_promise": ""
+  },
+  "structure": {
+    "model": "",
+    "pov": "",
+    "tense": "",
+    "parts": [],
+    "turning_points": []
+  },
+  "arcs": [],
+  "characters": [],
+  "ledgers": {
+    "setups": [],
+    "information": []
+  },
+  "rhythm": {
+    "chapters": [],
+    "patterns": []
+  },
+  "coverage": {
+    "units_total": null,
+    "units_read": [],
+    "unread_or_unverified": [],
+    "limitations": []
+  },
+  "transferable_rules": [],
+  "open_questions": []
+}

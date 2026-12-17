@@ -1,0 +1,595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/novel-structure-deconstructor/schemas/outline.schema.json",
+  "title": "Novel Outline Pack v0.1",
+  "description": "全书大纲层的机器可读输出契约。锚点推荐格式：p01、ch01、ch01-s02；无章节的梗概/笔记用 src01。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "book",
+    "premise",
+    "structure",
+    "arcs",
+    "characters",
+    "ledgers",
+    "rhythm",
+    "coverage",
+    "transferable_rules",
+    "open_questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "title",
+        "author",
+        "language",
+        "source_type",
+        "total_chapters"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2
+        },
+        "source_type": {
+          "enum": [
+            "full-text",
+            "partial-text",
+            "synopsis",
+            "notes"
+          ]
+        },
+        "total_chapters": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "已知的章节总数；未知写 null。"
+        },
+        "total_words": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "正文字数；中文按汉字计，不含标题、标点与空白，未知写 null。"
+        }
+      }
+    },
+    "premise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logline",
+        "dramatic_question",
+        "theme",
+        "counter_theme",
+        "reader_promise"
+      ],
+      "properties": {
+        "logline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dramatic_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "theme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "counter_theme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reader_promise": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "pov",
+        "tense",
+        "parts",
+        "turning_points"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pov": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tense": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "chapters",
+              "function",
+              "summary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chapters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/anchor"
+                },
+                "minItems": 1
+              },
+              "function": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "turning_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "anchor",
+              "what_changes",
+              "why_it_matters",
+              "confidence"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "anchor": {
+                "$ref": "#/$defs/anchor"
+              },
+              "what_changes": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_it_matters": {
+                "type": "string",
+                "minLength": 1
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidence"
+              }
+            }
+          }
+        }
+      }
+    },
+    "arcs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "function",
+          "question",
+          "stages",
+          "resolution"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "main",
+              "subplot"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "anchor",
+                "state"
+              ],
+              "properties": {
+                "anchor": {
+                  "$ref": "#/$defs/anchor"
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "resolution": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "role",
+          "want",
+          "need",
+          "lie_or_flaw",
+          "arc_summary",
+          "key_anchors"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "want": {
+            "type": "string",
+            "minLength": 1
+          },
+          "need": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lie_or_flaw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "arc_summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key_anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          }
+        }
+      }
+    },
+    "ledgers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setups",
+        "information"
+      ],
+      "properties": {
+        "setups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "setup",
+              "planted_at",
+              "paid_at",
+              "status",
+              "note"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "setup": {
+                "type": "string",
+                "minLength": 1
+              },
+              "planted_at": {
+                "$ref": "#/$defs/anchor"
+              },
+              "paid_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "paid",
+                  "open",
+                  "abandoned",
+                  "unclear"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "information": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "fact",
+              "known_by",
+              "reader_learns_at",
+              "characters_learn_at",
+              "note"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fact": {
+                "type": "string",
+                "minLength": 1
+              },
+              "known_by": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reader_learns_at": {
+                "$ref": "#/$defs/anchor"
+              },
+              "characters_learn_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapters",
+        "patterns"
+      ],
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "anchor",
+              "tension",
+              "dominant_emotion",
+              "note"
+            ],
+            "properties": {
+              "anchor": {
+                "$ref": "#/$defs/anchor"
+              },
+              "tension": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "dominant_emotion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "units_total",
+        "units_read",
+        "unread_or_unverified",
+        "limitations"
+      ],
+      "properties": {
+        "units_total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "units_read": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchor"
+          }
+        },
+        "unread_or_unverified": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "transferable_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "layer",
+          "rule",
+          "apply",
+          "avoid",
+          "evidence",
+          "confidence",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "const": "outline"
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "apply": {
+            "type": "string",
+            "minLength": 1
+          },
+          "avoid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "confidence": {
+            "$ref": "#/$defs/confidence"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "anchor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "稳定锚点，推荐格式：p01、ch01、ch01-s02；无章节的梗概/笔记用 src01。"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  }
+}

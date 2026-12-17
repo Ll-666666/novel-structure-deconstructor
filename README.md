@@ -1,0 +1,89 @@
+# 小说结构拆解器（Novel Structure Deconstructor）
+
+一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
+
+> **当前状态：v0.1（开发中）** — 已实现「全书大纲」层。章纲、单章构成、语言构成、人味纹理与生成/审计模式在路线中；当前 `SKILL.md` 不提供这些能力。
+
+## 它解决什么问题
+
+常见的“拆书”产出是剧情梗概或“文风细腻”之类的形容词，换一个 AI、换一个故事就不起作用。本项目要求每条结论都尽量具备：
+
+- **证据锚点**：能指回原书的章节/场景；
+- **可执行写法**：`apply` 怎么说、怎么用，`avoid` 避开什么；
+- **置信度与适用范围**：区分原文事实、拆解者推断与类型惯例；
+- **分层产物**：先读短卡，再按需加载大纲、章纲、语言与人味规则。
+
+最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
+
+## 当前能力（v0.1）
+
+- 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
+- 输出 `manifest.yaml` 和机器可读的 `outline.json`；
+- 可迁移规则包含 `rule`、`apply`、`avoid`、`evidence`、`confidence`、`scope`；
+- 伏笔/回收账本、信息差账本、人物弧、节奏与情绪采样；
+- 如实记录覆盖范围与未验证内容，不编造证据。
+
+## 安装（DeepSeek Harness）
+
+仓库推送后，将仓库克隆到 DSH 的用户级 skill 目录，并保留目录名 `novel-structure-deconstructor`：
+
+```powershell
+git clone https://github.com/<你的用户名>/novel-structure-deconstructor.git "$env:USERPROFILE\.dsh\skills\novel-structure-deconstructor"
+```
+
+也可以放在项目级目录：`<项目根>\.dsh\skills\novel-structure-deconstructor\` 或 `<项目根>\.agents\skills\novel-structure-deconstructor\`。这是 DSH 的 skill 发现格式：一级子目录内的 `SKILL.md`，frontmatter 含 `name`（kebab-case）和 `description`。重新打开会话后，skill 应出现在可用列表中。
+
+## 使用
+
+把待拆解的小说文本（或分章文件、目录、梗概）提供给 Agent，然后提出类似请求：
+
+> 用 novel-structure-deconstructor 拆解这本小说的大纲，把产物写到 packs/我的小说/。
+
+当前版本只执行大纲层；完整拆解会随版本逐步补齐。产物默认结构：
+
+```
+packs/<book-slug>/
+  manifest.yaml
+  outline.json
+```
+
+一个使用原创短篇的完整示例见 [`examples/original-demo/`](examples/original-demo/)。
+
+## 仓库结构
+
+```
+novel-structure-deconstructor/
+├─ SKILL.md                         # skill 入口：模式路由、工作流、硬性规则
+├─ README.md
+├─ CHANGELOG.md
+├─ .gitignore
+├─ references/
+│  └─ deconstruct-outline.md        # 大纲层方法与字段定义
+├─ schemas/
+│  └─ outline.schema.json           # outline.json 输出契约
+├─ templates/
+│  ├─ manifest.yaml                 # Novel Pack 清单模板
+│  └─ outline.json                  # outline.json 空白骨架
+└─ examples/
+   └─ original-demo/                # 原创示例：原文 + 大纲层产物
+```
+
+## 路线图
+
+| 版本 | 内容 |
+|---|---|
+| v0.1.0 | 全书大纲层：方法、schema、模板与原创示例 |
+| v0.2.0 | 章纲、单章/场景构成、语料切分与统计脚本 |
+| v0.3.0 | 语言构成、人味纹理、反 AI 味清单、生成协议与自检清单 |
+| v0.4.0 | 校验脚本、GitHub Actions、多类型示例与盲测对比 |
+| v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
+
+## 许可协议
+
+本项目采用 MIT License，详见 [LICENSE](LICENSE)。
+
+## 版权与数据
+
+- 不要将受版权保护的小说全文、长段摘录或用户书稿提交到本仓库；仓库示例只使用原创文本或确认可用的公有领域/授权文本。
+- `.gitignore` 默认忽略 `private/`、`manuscripts/` 与 `packs/`，避免把私人语料和拆解误提交。
+- Novel Pack 应提炼可迁移的手法与约束，不应成为原书的替代品；生成新文本时不要搬运原书的人物、设定与情节。
