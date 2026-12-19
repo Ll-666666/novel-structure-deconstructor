@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/novel-structure-deconstructor/schemas/outline.schema.json",
-  "title": "Novel Outline Pack v0.1",
-  "description": "全书大纲层的机器可读输出契约。锚点推荐格式：p01、ch01、ch01-s02；无章节的梗概/笔记用 src01。",
+  "title": "Novel Outline Pack v0.1.1",
+  "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1"
+      "const": "0.1.1"
     },
     "book": {
       "type": "object",
@@ -71,7 +71,31 @@
             "null"
           ],
           "minimum": 0,
-          "description": "正文字数；中文按汉字计，不含标题、标点与空白，未知写 null。"
+          "description": "正文字数；中文按汉字计，不含标题、标点与空白。只有能核对正文时才填写；synopsis/notes 输入必须为 null（平台或简介字数写入 limitations）。"
+        }
+      }
+    },
+    "source_map": {
+      "description": "源单元锚点映射。synopsis/notes 输入必须提供，且至少包含一个条目；列出每个 src 段落对应输入中的标题/段落。full-text/partial-text 可选，用于补充章节标题或来源说明。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "anchor",
+          "label"
+        ],
+        "properties": {
+          "anchor": {
+            "$ref": "#/$defs/anchor"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     },
@@ -96,11 +120,13 @@
         },
         "theme": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "故事实际处理的价值问题，属于拆解者解读；关键分歧写入 open_questions。"
         },
         "counter_theme": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "文本中真实存在、与主题对立的压力，属于拆解者解读；不要写成主题的反义词。"
         },
         "reader_promise": {
           "type": "string",
@@ -129,7 +155,8 @@
         },
         "tense": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "叙述时态/时体框架；汉语等无形态时态的语言写叙述时间安排或 n/a；synopsis/notes 无法核实时写“无法核实”。"
         },
         "parts": {
           "type": "array",
@@ -157,7 +184,8 @@
                 "items": {
                   "$ref": "#/$defs/anchor"
                 },
-                "minItems": 1
+                "minItems": 1,
+                "description": "该部分覆盖的源单元锚点；synopsis/notes 输入中是 src 段落，不一定是原书章节。"
               },
               "function": {
                 "type": "string",
@@ -171,6 +199,7 @@
           }
         },
         "turning_points": {
+          "description": "改变故事方向的事件，通常 3–7 个（短篇更少）。不要把身份/职位取得、静态设定、未知时点的条目列为转折点；除非原文明确呈现了取得事件及其方向变化。",
           "type": "array",
           "items": {
             "type": "object",
@@ -249,6 +278,7 @@
             "minLength": 1
           },
           "stages": {
+            "description": "按阅读顺序排列的事件或状态节点；不要倒序，不要把静态人物配置当作阶段；无法确定时点的条目不要编造。",
             "type": "array",
             "minItems": 1,
             "items": {
@@ -321,6 +351,7 @@
             "minLength": 1
           },
           "key_anchors": {
+            "description": "支持该人物判断的关键文本锚点（出场、提及、回述均可），不是“出场表”。若只在表单、字迹或他人口述中出现，role/arc_summary 要说明。",
             "type": "array",
             "items": {
               "$ref": "#/$defs/anchor"
@@ -367,9 +398,14 @@
                 "$ref": "#/$defs/anchor"
               },
               "paid_at": {
-                "type": [
-                  "string",
-                  "null"
+                "description": "回收/回应锚点。status=paid 时必须为真实锚点；其他状态必须为 null。",
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/anchor"
+                  },
+                  {
+                    "type": "null"
+                  }
                 ]
               },
               "status": {
@@ -383,10 +419,39 @@
               "note": {
                 "type": "string"
               }
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "paid"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "paid_at": {
+                      "$ref": "#/$defs/anchor"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "paid_at": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
         "information": {
+          "description": "关键事实/信息差账本，不是事件流水账：只收会改变读者或角色知情状态、伏笔/承诺或故事判断的事实；不要与 parts/arcs 的逐拍动作重复。短篇通常 5–15 条，长篇按信息差扩展；少于“齐全”但守住关键事实更好。",
           "type": "array",
           "items": {
             "type": "object",
@@ -404,25 +469,54 @@
                 "type": "string",
                 "minLength": 1
               },
-              "fact": {
-                "type": "string",
-                "minLength": 1
+        "fact": {
+          "type": "string",
+          "minLength": 1,
+          "description": "只表达一个故事世界命题（一个事件、状态或紧邻因果单元）；不要把多步事件链、谁在何时知道、回述/引述框架或评价性评论打包进 fact；需要引用时保留原字。"
               },
               "known_by": {
                 "type": "array",
+                "description": "在已覆盖内容结束时，文本明确显示知道该事实的角色 id（characters[].id）；只统计已登记角色，未登记角色写进 note。在场/看见不等于知情，文本未明写看见或知道时不要列入。未知时留空。",
                 "items": {
                   "type": "string",
                   "minLength": 1
                 }
               },
               "reader_learns_at": {
-                "$ref": "#/$defs/anchor"
+                "$ref": "#/$defs/anchor",
+                "description": "读者在所给输入中首次获知该事实的位置。synopsis/notes 输入中它只表示摘要段落位置，不代表原著叙事揭示时点。"
               },
-              "characters_learn_at": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+        "characters_learn_at": {
+          "description": "与该信息有判断价值的已登记角色对本事实的获知状态（不是必须列全所有角色；未列出的角色视为未评估，不等于 unknown/never）。character 用 characters[].id；at 为真实锚点，或 prior（覆盖开始前已知）、never（覆盖内始终不知）、unknown（文本无法判断）。synopsis/notes 中的锚点只表示摘要位置，不代表原著叙事时序。",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "character",
+                    "at"
+                  ],
+                  "properties": {
+                    "character": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "at": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/anchor"
+                        },
+                        {
+                          "enum": [
+                            "prior",
+                            "never",
+                            "unknown"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
               },
               "note": {
                 "type": "string"
@@ -436,11 +530,23 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "unit_type",
         "chapters",
         "patterns"
       ],
       "properties": {
+        "unit_type": {
+          "enum": [
+            "chapter",
+            "scene",
+            "part",
+            "source-unit",
+            "mixed"
+          ],
+          "description": "rhythm.chapters 中每个采样点的单元类型。synopsis/notes 输入用 source-unit（或 mixed，若混用源摘要段落）。"
+        },
         "chapters": {
+          "description": "节律采样点，每个 anchor 的类型由 unit_type 说明；不要仅因字段名把阶段级采样称作章节级。",
           "type": "array",
           "items": {
             "type": "object",
@@ -471,10 +577,32 @@
           }
         },
         "patterns": {
+          "description": "可核对的结构/节律模式；每条必须有证据锚点与置信度。单点观察要标为单点且置信度不高于 medium；通用写作建议或主题判断不要写成模式。",
           "type": "array",
           "items": {
-            "type": "string",
-            "minLength": 1
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pattern",
+              "evidence",
+              "confidence"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/anchor"
+                },
+                "minItems": 1
+              },
+              "confidence": {
+                "$ref": "#/$defs/confidence"
+              }
+            }
           }
         }
       }
@@ -494,9 +622,11 @@
             "integer",
             "null"
           ],
-          "minimum": 0
+          "minimum": 0,
+          "description": "已知源单元总数；full-text 为章节数，synopsis/notes 为 src 段落数；未知写 null。"
         },
         "units_read": {
+          "description": "真正读过并用于判断的单元锚点；synopsis/notes 中表示摘要段落，不代表原书章节覆盖率，需在 limitations 说明。",
           "type": "array",
           "items": {
             "$ref": "#/$defs/anchor"
@@ -543,11 +673,13 @@
           },
           "rule": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "可迁移的机制。不要把并列事实写成因果，不要把单点特例写成万能规律；证据不足时降低 confidence。"
           },
           "apply": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "具体怎么做。synopsis/notes 输入中，超出摘要证据的时点、数量或规范性步骤必须写成候选建议，不要写成已证实的作者做法。"
           },
           "avoid": {
             "type": "string",
@@ -558,7 +690,8 @@
             "items": {
               "$ref": "#/$defs/anchor"
             },
-            "minItems": 1
+            "minItems": 1,
+            "description": "必须支持 rule 所写的具体机制，而不只是与主题相关；synopsis/notes 中锚点只指向摘要位置。"
           },
           "confidence": {
             "$ref": "#/$defs/confidence"
@@ -578,18 +711,61 @@
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "book": {
+            "properties": {
+              "source_type": {
+                "enum": [
+                  "synopsis",
+                  "notes"
+                ]
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          }
+        },
+        "required": [
+          "book"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_map"
+        ],
+        "properties": {
+          "source_map": {
+            "minItems": 1
+          },
+          "book": {
+            "properties": {
+              "total_words": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "anchor": {
       "type": "string",
       "minLength": 1,
-      "description": "稳定锚点，推荐格式：p01、ch01、ch01-s02；无章节的梗概/笔记用 src01。"
+      "pattern": "^(?:p\\d{2,}|ch\\d{2,}(?:-s\\d{2,})?|src\\d{2,})$",
+      "description": "稳定锚点，格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。"
     },
     "confidence": {
       "enum": [
         "high",
         "medium",
         "low"
-      ]
+      ],
+      "description": "high 仅用于有直接证据且锚点已核对的事实；推断最高 medium；synopsis/notes 输入因无法核对原文，最高 medium。"
     }
   }
 }

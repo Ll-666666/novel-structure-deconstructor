@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.1.1",
   "book": {
     "slug": "book-slug",
     "title": "",
@@ -9,6 +9,7 @@
     "total_chapters": null,
     "total_words": null
   },
+  "source_map": [],
   "premise": {
     "logline": "",
     "dramatic_question": "",
@@ -30,6 +31,7 @@
     "information": []
   },
   "rhythm": {
+    "unit_type": "chapter",
     "chapters": [],
     "patterns": []
   },
