@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/novel-structure-deconstructor/schemas/outline.schema.json",
-  "title": "Novel Outline Pack v0.1.1",
-  "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map。",
+  "title": "Novel Outline Pack v0.1.2",
+  "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map；full-text 输入必须提供 ending、themes、motifs。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.1"
+      "const": "0.1.2"
     },
     "book": {
       "type": "object",
@@ -121,7 +121,7 @@
         "theme": {
           "type": "string",
           "minLength": 1,
-          "description": "故事实际处理的价值问题，属于拆解者解读；关键分歧写入 open_questions。"
+          "description": "主主题的一句话概括；更完整的主题清单写入 themes 数组。属于拆解者解读；关键分歧写入 open_questions。"
         },
         "counter_theme": {
           "type": "string",
@@ -307,6 +307,7 @@
       }
     },
     "characters": {
+      "description": "人物账本：主角、重要配角、有独立功能或反复出现的人物/群像；不要求每个人物都有内在动机，文本未说明的字段写 null。full-text 输入应按源中具名人物做一次覆盖检查，未列入的重要人物在 coverage.limitations 说明。",
       "type": "array",
       "items": {
         "type": "object",
@@ -335,16 +336,28 @@
             "minLength": 1
           },
           "want": {
-            "type": "string",
-            "minLength": 1
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "文本明确写出或由行动直接支持的欲望/目标；若写推断，必须标明（推断/从行动看），不得伪装成明写；无依据写 null。"
           },
           "need": {
-            "type": "string",
-            "minLength": 1
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "文本明确写出或直接支持的内在需求；若写推断，必须标明；无依据写 null。"
           },
           "lie_or_flaw": {
-            "type": "string",
-            "minLength": 1
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "文本明确写出或直接支持的错误信念/缺陷；若写推断，必须标明；无依据写 null。"
           },
           "arc_summary": {
             "type": "string",
@@ -359,8 +372,114 @@
             "minItems": 1
           },
           "confidence": {
-            "$ref": "#/$defs/confidence"
+            "$ref": "#/$defs/interpretive_confidence"
           }
+        }
+      }
+    },
+    "themes": {
+      "description": "主题与价值问题清单：至少包含主主题和重要次主题。主题是拆解者解读，必须给出证据锚点，confidence 用 interpretive_confidence（medium/low）。full-text 输入至少一条。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "statement",
+          "evidence",
+          "confidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "description": "该主题处理的价值问题/对立；不要写成口号或作者访谈式宣言。"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "confidence": {
+            "$ref": "#/$defs/interpretive_confidence"
+          }
+        }
+      }
+    },
+    "motifs": {
+      "description": "反复出现、承担象征或结构功能的关键物件、空间、身体标记、声音或图像；不是所有道具。必须给出证据锚点，confidence 用 interpretive_confidence（medium/low）。full-text 输入至少一条。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "function",
+          "evidence",
+          "confidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "function": {
+            "type": "string",
+            "minLength": 1,
+            "description": "该意象/母题在叙事或主题中的作用（如身份符号、时间/压力、空间对照、情感转折）；不要只复述其出现次数。"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/anchor"
+            },
+            "minItems": 1
+          },
+          "confidence": {
+            "$ref": "#/$defs/interpretive_confidence"
+          }
+        }
+      }
+    },
+    "ending": {
+      "description": "结局/最后场景。full-text 输入必填：summary 写最后阶段的关键动作、台词或意象（不能只写主题总结或推断），anchors 指向最后场景所在单元。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "anchors",
+        "confidence"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchor"
+          },
+          "minItems": 1
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
         }
       }
     },
@@ -694,7 +813,7 @@
             "description": "必须支持 rule 所写的具体机制，而不只是与主题相关；synopsis/notes 中锚点只指向摘要位置。"
           },
           "confidence": {
-            "$ref": "#/$defs/confidence"
+            "$ref": "#/$defs/interpretive_confidence"
           },
           "scope": {
             "type": "string",
@@ -750,6 +869,40 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "book": {
+            "properties": {
+              "source_type": {
+                "const": "full-text"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          }
+        },
+        "required": [
+          "book"
+        ]
+      },
+      "then": {
+        "required": [
+          "ending",
+          "themes",
+          "motifs"
+        ],
+        "properties": {
+          "themes": {
+            "minItems": 1
+          },
+          "motifs": {
+            "minItems": 1
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -765,7 +918,14 @@
         "medium",
         "low"
       ],
-      "description": "high 仅用于有直接证据且锚点已核对的事实；推断最高 medium；synopsis/notes 输入因无法核对原文，最高 medium。"
+      "description": "high 仅用于有直接证据且锚点已核对的事实；推断最高 medium；synopsis/notes 输入因无法核对原文，最高 medium。人物判断、规则、主题、母题等解读性字段使用 interpretive_confidence。"
+    },
+    "interpretive_confidence": {
+      "enum": [
+        "medium",
+        "low"
+      ],
+      "description": "拆解者的推断/解读置信度（人物判断、可迁移规则、主题、母题等）；不是原文直接陈述，最高 medium。"
     }
   }
 }

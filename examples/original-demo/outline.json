@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.1",
+  "schema_version": "0.1.2",
   "book": {
     "slug": "ting-bai",
     "title": "停摆",
@@ -171,8 +171,8 @@
       "name": "父亲",
       "role": "未出场人物 / 铺子规矩的来源",
       "want": "把别人的表修好、等表的主人来取。",
-      "need": "文本未直接交代其现状，也未展开其内在需求。",
-      "lie_or_flaw": "文本未呈现明确缺陷。",
+      "need": null,
+      "lie_or_flaw": null,
       "arc_summary": "通过取表单背面的地址、替陈素兰上弦和“不急”的话在场；影响陆青与陈素兰的行动。",
       "key_anchors": [
         "ch01",
@@ -181,6 +181,69 @@
       "confidence": "medium"
     }
   ],
+  "themes": [
+    {
+      "id": "theme01",
+      "name": "告别的方式：切断还是继续保管",
+      "statement": "彻底清空旧物/旧铺也可能是告别，继续保管、修理器物也可能是面对失去的方式；作品把“告别”放在旧表、取表单与铺子去留上。",
+      "evidence": [
+        "ch01",
+        "ch02",
+        "ch03"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "theme02",
+      "name": "时间与记忆的延续",
+      "statement": "表从停摆到重新走动，与关系的延续、对逝者的记忆相连；开放结尾保留其两义。",
+      "evidence": [
+        "ch02",
+        "ch03"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "motif01",
+      "name": "机械女表（停摆与重新走动）",
+      "function": "核心物象：表的停摆与重新走动承载关系停滞、修复与延续；表既是托付物，也是人物态度的可见状态。",
+      "evidence": [
+        "ch01",
+        "ch02",
+        "ch03"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif02",
+      "name": "取表单与背面的地址",
+      "function": "把旧日约定转为当下行动的线索；十年未取使承诺、遗忘与牵挂同时可见。",
+      "evidence": [
+        "ch01",
+        "ch02"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif03",
+      "name": "卷帘门（半开与推到顶）",
+      "function": "铺子空间的开合暗示去留与开放程度；结尾推到顶，与不贴告示的动作同向。",
+      "evidence": [
+        "ch01",
+        "ch03"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "ending": {
+    "summary": "陈素兰戴上表并约定周六再拿另一块表；陆青回程挂断收旧货的电话，转让告示一直没有贴出去，只把卷帘门推到顶。文本未明写交易取消或长期营业。",
+    "anchors": [
+      "ch03"
+    ],
+    "confidence": "high"
+  },
   "ledgers": {
     "setups": [
       {
@@ -631,7 +694,7 @@
       "evidence": [
         "ch01"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "scope": "短篇开篇；长篇可作为主线触发点或重要支线的入口。"
     },
     {
@@ -643,7 +706,7 @@
       "evidence": [
         "ch02"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "scope": "安静型、日常向短篇；需要高信息密度的类型需另配更强的外部事件。"
     },
     {
@@ -655,7 +718,7 @@
       "evidence": [
         "ch03"
       ],
-      "confidence": "high",
+      "confidence": "medium",
       "scope": "人物变化已经在前两章铺垫、结尾不宜再增加事件的短篇。"
     },
     {

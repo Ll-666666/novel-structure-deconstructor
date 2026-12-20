@@ -4,6 +4,22 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Added
+
+- Schema 新增 `ending`、`themes`、`motifs`：full-text 输入必须提供，均带证据锚点；`ending` 要求 `summary`/`anchors`/`confidence`，`themes`/`motifs` 使用解释性置信度。
+- 新增 `scripts/validate_outline.py`：校验 schema 子集、锚点格式/映射、`setup` 条件、`known_by`/`characters_learn_at` 等；README 与 SKILL 提供使用方式。
+- 方法与 SKILL 增加“写完之后的风险复核”：逐条核对引语说话人/对象/场合/时间、时间词、终章最后动作/台词/意象、具名人物覆盖、问题字段。
+
+### Changed
+
+- `schema_version`/`pack_version` 升级到 `0.1.2`。
+- `characters[].want/need/lie_or_flaw` 允许 `null`（文本未说明时不再硬写空泛句），人物账本包含重要配角/群像；`characters` 置信度改用 `interpretive_confidence`（`medium`/`low`）。
+- 新增 `$defs.interpretive_confidence`：`characters`、`transferable_rules`、`themes`、`motifs` 等解读性字段最高 `medium`；直接事件/结局概述仍可用 `high`（synopsis/notes 最高 `medium`）。
+- 参考文档补充人物覆盖、主题/母题、结局、说话场合与时间核对、自动校验等硬性规范；示例新增 `themes`/`motifs`/`ending` 并把规则置信度降为 `medium`。
+- 复核补充：明确 `want/need/lie_or_flaw` 可写带标记的推断、否则为 `null`；风险复核增加主语/施动者、事件章节锚点、生僻字计数、ending 必须自承接最后意象、公开信息与内心状态的知情边界。
+
 ## [0.1.1] - 2026-12-19
 
 ### Changed
