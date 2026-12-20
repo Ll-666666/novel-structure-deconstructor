@@ -11,10 +11,12 @@ description: 拆解小说的大纲、章纲、单章构成、语言构成与人�
 
 - **拆解模式**：用户提供已有文本（全文、分章、梗概、研究摘要、笔记），要求“拆解/分析”时，按下面的工作流执行，读 `references/deconstruct-outline.md`。
 - **生成模式**：用户提供一句话设定或点子，要求“生成大纲/结构”时，读 `references/generate-outline.md`，输出 `source_type=generated` 的 Novel Pack；不要套用下面的拆解工作流。
+   - 第一层：一句话 → 全书大纲（`layer=global`）。
+   - 第二层：已有第一层全局大纲时，指定某卷/部 → 卷内章纲（`layer=volume`、`granularity=chapter`）。
 
 ## 当前版本范围
 
-- v0.1.5 已实现：**全书大纲层（拆解 + 生成两个模式）**。拆解模式保留 v0.1.3 的全部精度加固；生成模式是分层生成协议的**第一层**，新增 `source_type=generated`、`generation` 元数据（premise/constraints/assumptions/layer/granularity），长篇用 `granularity=volume` 只列卷/部、短篇用 `chapter`，并复用 Novel Pack 字段生成“一句话 → 全书大纲”。章纲、单章/场景构成、语言构成、人味纹理与按包生成正文仍未实现。
+- v0.2.0 已实现：**全书大纲层 + 分层生成协议的第一、二层**。拆解模式保留 v0.1.3 的全部精度加固；生成模式第一层 `layer=global`（一句话 → 全书大纲），第二层 `layer=volume`（由全局大纲展开一卷 → 卷内章纲）。`generation` 元数据含 premise/constraints/assumptions/layer/granularity/parent/scope。单章/场景构成、语言构成、人味纹理与按包生成正文仍未实现。
 - 尚未实现：章纲、单章构成、语言构成、人味纹理、按包生成、文本审计。用户需要这些时，先说明当前只完成大纲层；不要引用尚不存在的参考文件，也不要把大纲层包装成完整拆解。
 - 详细方法与字段定义：`references/deconstruct-outline.md`
 - 输出契约：`schemas/outline.schema.json`

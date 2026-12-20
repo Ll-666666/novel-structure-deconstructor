@@ -1,0 +1,267 @@
+{
+  "schema_version": "0.2.0",
+  "book": {
+    "slug": "jian-yu",
+    "title": "剑语 · 第一卷 入局",
+    "author": "生成示例",
+    "language": "zh-CN",
+    "source_type": "generated",
+    "total_chapters": 3,
+    "total_words": null
+  },
+  "source_map": [
+    { "anchor": "ch01", "label": "剑醒" },
+    { "anchor": "ch02", "label": "门环的记忆" },
+    { "anchor": "ch03", "label": "假盟友" }
+  ],
+  "generation": {
+    "premise": "展开第一卷「入局」：林墨被旧剑缠上，读取门环记忆发现灭门线索，并接受沈砚的帮助开始追查。",
+    "constraints": [
+      "继承第一层全局大纲的人物与主线",
+      "展开到章节粒度",
+      "结尾留下进入第二卷的钩子"
+    ],
+    "assumptions": [
+      "本卷共 3 章，按“契约—取证—盟友”推进",
+      "沈砚在第一卷只作为盟友出现，动机留白",
+      "门环记忆给的是部分线索，不揭示完整真相"
+    ],
+    "layer": "volume",
+    "granularity": "chapter",
+    "parent": "examples/generated-demo/outline.json",
+    "scope": "p01（入局，ch01–ch03）",
+    "status": "draft"
+  },
+  "premise": {
+    "logline": "第一卷：林墨被会说话的旧剑青槐缠上，被迫读取器物记忆；第一件门环记忆指向十年前灭门，她接受沈砚的帮助，开始追查。",
+    "dramatic_question": "林墨能否承受读取记忆的代价，拿到第一件关键证据，并决定是否继续追查？",
+    "theme": "被迫入局：面对一个不可拒绝的任务，人如何保留自己的判断。",
+    "counter_theme": "拒绝卷入、回到普通生活，当作一切没有发生。",
+    "reader_promise": "开篇以旧剑契约与第一件器物记忆建立悬疑钩子，并用假盟友的出现埋下不信任。"
+  },
+  "structure": {
+    "model": "三章小节式：ch01 建立契约，ch02 取证并付出代价，ch03 引入盟友与第二卷钩子。",
+    "pov": "第一人称限知，跟随林墨；器物记忆以第三视角插叙。",
+    "tense": "线性叙述，过去时间框架；记忆段落为回述。",
+    "parts": [
+      {
+        "id": "p01",
+        "label": "入局",
+        "chapters": ["ch01", "ch02", "ch03"],
+        "function": "建立旧剑契约、能力代价与查案方向，为第二卷铺路。",
+        "summary": "林墨被旧剑缠上，读取门环记忆发现灭门线索，并接受沈砚的帮助继续追查。"
+      }
+    ],
+    "turning_points": [
+      {
+        "id": "tp01",
+        "label": "旧剑契约成立",
+        "anchor": "ch01",
+        "what_changes": "林墨从普通能力者变成旧剑的执剑人，必须按剑的指令追查灭门。",
+        "why_it_matters": "启动本卷主线，并把“查真相”从主动选择变成被动契约。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp02",
+        "label": "假盟友出现",
+        "anchor": "ch03",
+        "what_changes": "沈砚主动提供线索，让追查有了方向，但也留下信息差与不信任。",
+        "why_it_matters": "给第二卷的误导入局埋下钩子，同时把查案推进到下一件器物。",
+        "confidence": "medium"
+      }
+    ]
+  },
+  "arcs": [
+    {
+      "id": "arc01",
+      "kind": "main",
+      "name": "林墨：被迫追查",
+      "function": "承载本卷主线与能力代价",
+      "question": "林墨能否在不失去自我的前提下，接受旧剑的任务并继续追查？",
+      "stages": [
+        { "anchor": "ch01", "state": "被旧剑胁迫，被动接受契约。" },
+        { "anchor": "ch02", "state": "读取门环记忆，付出记忆代价，拿到第一件线索。" },
+        { "anchor": "ch03", "state": "接受沈砚帮助，决定继续追查并进入第二卷。" }
+      ],
+      "resolution": "林墨暂时接受追查任务，代价与旧剑的隐瞒成为后续卷的悬念。"
+    },
+    {
+      "id": "arc02",
+      "kind": "subplot",
+      "name": "沈砚的接近",
+      "function": "制造本卷的误导与不信任",
+      "question": "沈砚是真心帮助，还是另有目的？",
+      "stages": [
+        { "anchor": "ch03", "state": "主动出现并提供关键线索。" }
+      ],
+      "resolution": "沈砚的动机在本卷留白，成为第二卷的反转机关。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char01",
+      "name": "林墨",
+      "role": "主角；能听见器物记忆的少女",
+      "want": "查清灭门真相并活下去",
+      "need": "保留自己的判断，不被旧剑叙事操控",
+      "lie_or_flaw": "害怕面对自己的记忆，想借他人之口确认过去",
+      "arc_summary": "从被动执剑到接受追查，并意识到代价与隐瞒。",
+      "key_anchors": ["ch01", "ch02", "ch03"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char02",
+      "name": "青槐",
+      "role": "会说话的旧剑；胁迫者",
+      "want": "让林墨按自己的指令追查",
+      "need": null,
+      "lie_or_flaw": "隐瞒自己与灭门的关系",
+      "arc_summary": "以胁迫者身份建立契约，本卷只显露部分隐瞒。",
+      "key_anchors": ["ch01", "ch02"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char03",
+      "name": "沈砚",
+      "role": "假盟友",
+      "want": "接近林墨并提供线索",
+      "need": null,
+      "lie_or_flaw": "以盟友身份隐藏真实立场",
+      "arc_summary": "主动出现，提供线索并埋下不信任。",
+      "key_anchors": ["ch03"],
+      "confidence": "medium"
+    }
+  ],
+  "themes": [
+    {
+      "id": "theme01",
+      "name": "被迫入局",
+      "statement": "不可拒绝的任务迫使女主行动，同时考验她是否还能保留选择。",
+      "evidence": ["ch01", "ch03"],
+      "confidence": "medium"
+    },
+    {
+      "id": "theme02",
+      "name": "证据与代价",
+      "statement": "器物记忆是证据，但读取它要付出记忆代价，真相因此更不可靠。",
+      "evidence": ["ch02"],
+      "confidence": "medium"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "motif01",
+      "name": "旧剑青槐",
+      "function": "控制与真相的双重标记，胁迫女主进入任务。",
+      "evidence": ["ch01", "ch02"],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif02",
+      "name": "门环 / 器物记忆",
+      "function": "以残缺画面提供线索，同时让女主付出代价。",
+      "evidence": ["ch02"],
+      "confidence": "medium"
+    }
+  ],
+  "ending": {
+    "summary": "第一卷结束在林墨接受沈砚帮助、决定继续追查；门环记忆指向灭门夜，旧剑的隐瞒初露端倪，钩子进入第二卷。",
+    "anchors": ["ch03"],
+    "confidence": "medium"
+  },
+  "ledgers": {
+    "setups": [
+      {
+        "id": "setup01",
+        "setup": "旧剑青槐为何选中林墨。",
+        "planted_at": "ch01",
+        "paid_at": null,
+        "status": "open",
+        "note": "本卷不回收，留到后续卷。"
+      },
+      {
+        "id": "setup02",
+        "setup": "门环记忆指向十年前灭门夜的线索。",
+        "planted_at": "ch02",
+        "paid_at": "ch02",
+        "status": "paid",
+        "note": "ch02 给出部分线索，但未揭示完整真相。"
+      }
+    ],
+    "information": [
+      {
+        "id": "info01",
+        "fact": "林墨读取器物记忆会短暂失去一段自己的记忆。",
+        "known_by": ["char01", "char02"],
+        "reader_learns_at": "ch01",
+        "characters_learn_at": [
+          { "character": "char01", "at": "prior" },
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "unknown" }
+        ],
+        "note": "能力代价是本卷规则；沈砚是否知情未定。"
+      },
+      {
+        "id": "info02",
+        "fact": "沈砚比林墨更早知道旧剑与灭门的关系。",
+        "known_by": ["char02", "char03"],
+        "reader_learns_at": "ch03",
+        "characters_learn_at": [
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char01", "at": "unknown" }
+        ],
+        "note": "读者在 ch03 察觉沈砚知情过多，为第二卷反转埋钩子。"
+      }
+    ]
+  },
+  "rhythm": {
+    "unit_type": "chapter",
+    "chapters": [
+      { "anchor": "ch01", "tension": 3, "dominant_emotion": "压迫与被迫", "note": "旧剑契约建立，外部压力为主。" },
+      { "anchor": "ch02", "tension": 3, "dominant_emotion": "代价与线索", "note": "读取记忆的代价与线索交织。" },
+      { "anchor": "ch03", "tension": 4, "dominant_emotion": "不信任与钩子", "note": "假盟友出现，冲突与悬念上升，结束在第一卷钩子上。" }
+    ],
+    "patterns": [
+      {
+        "pattern": "用一件器物记忆完成单章的推进与代价，线索只给一部分。",
+        "evidence": ["ch02"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "coverage": {
+    "units_total": 3,
+    "units_read": ["ch01", "ch02", "ch03"],
+    "unread_or_unverified": [],
+    "limitations": [
+      "本产物是 volume 层的卷内章纲，尚未展开到场景级。",
+      "人物动机和线索细节为拟定方案，写正文前需再逐章细化。"
+    ]
+  },
+  "transferable_rules": [
+    {
+      "id": "rule01",
+      "layer": "outline",
+      "rule": "用不可拒绝的契约开局，把“主动追查”改成“被动任务”。",
+      "apply": "让胁迫者给出明确指令，并让女主为此付出可见代价。",
+      "avoid": "不要让女主毫无挣扎就接受，也不要让契约只停在口头。",
+      "evidence": ["ch01"],
+      "confidence": "medium",
+      "scope": "悬疑/微奇幻开篇；不适合轻松日常流。"
+    },
+    {
+      "id": "rule02",
+      "layer": "outline",
+      "rule": "让假盟友提供关键线索，同时留下过多知情的疑点。",
+      "apply": "假盟友每次帮助都推进主线，但总比女主多知道一点。",
+      "avoid": "不要让假盟友一次说清，也不要让疑点明显到女主立刻起疑。",
+      "evidence": ["ch03"],
+      "confidence": "medium",
+      "scope": "带反转/误导的悬疑结构。"
+    }
+  ],
+  "open_questions": [
+    "沈砚为何比林墨更早知道旧剑与灭门的关系？本卷留白，第二卷反转。"
+  ]
+}

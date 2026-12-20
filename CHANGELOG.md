@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
+### Added
+
+- 分层生成协议第二层：`layer=volume`，由第一层全局大纲展开指定卷/部为卷内章纲（`granularity=chapter`）。
+- `generation` 元数据新增 `parent`、`scope`，用于记录本产物由哪个上层大纲扩展而来、覆盖哪一卷/哪些章节。
+- 新增 `examples/generated-demo-volume/`：把第一卷「入局」展开为三章章纲的第二层示例。
+
+### Changed
+
+- `schema_version`/`pack_version` 升级到 `0.2.0`；`generate-outline.md` 增加第二层工作流；SKILL 路由与 README 路线图同步。
+
 ## [0.1.5] - 2026-12-20
 
 ### Added

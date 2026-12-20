@@ -1,4 +1,4 @@
-# 大纲层生成方法（v0.1.5）
+# 大纲层生成方法（v0.2.0）
 
 这份文档负责 **生成模式**：把用户的一句话设定扩写为可执行的**全书大纲层** Novel Pack。它与拆解模式共用 `outline.json`，但方向相反：拆解是从已有文本提取，生成是从设定补全。
 
@@ -97,3 +97,20 @@
 2. 把核心人物、主线/支线、核心伏笔、主题、意象、结局和节律趋势定下，不要在这一层填逐章细节。
 3. 在 `coverage.limitations` 写明“第一层只到卷/部，未展开到章级”。
 4. 后续再对每卷单独生成 `layer=volume`（卷内骨架），最后再逐章 `layer=chapter`；每次生成都做一次独立复核，最后全局交叉校验一致性。
+
+## 8. 第二层：卷内大纲（volume）
+
+当已有第一层 `global` 大纲，需要展开其中一卷/一部时，使用 `layer=volume`：
+
+1. 输入：一份 `global` 大纲 + 指定要展开的卷/部（例如 `p01`）。
+2. 输出：该卷的章纲级 Novel Pack：
+   - `generation.layer=volume`、`generation.granularity=chapter`；
+   - `generation.parent` 写上层 global 大纲的标识/路径；
+   - `generation.scope` 写本卷范围（如 `p01（入局，ch01–ch03）`）；
+   - `source_map` 只列本卷章节（`ch01…`），`book.total_chapters` 为本卷章数（全书总数仍未知可写 null 或另注）。
+3. 展开到**章纲粒度**：每章有功能与事件推进，但不做到场景/对白级；`structure.parts` 描述本卷内部节拍，`turning_points` 放本卷关键转折，`arcs` 放本卷主线/支线。
+4. 只继承上层已锁定的设定，不要在本卷擅自推翻；需要修改时写进 `assumptions`/`open_questions`。
+5. 本卷结束点要与上层大纲一致，并写清进入下一卷的钩子；`ending` 是“本卷收束”，不是全书结局。
+6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、锚点自洽；再做一次独立复核。
+
+示例见 `examples/generated-demo-volume/`（把第一层第一卷展开为三章章纲）。
