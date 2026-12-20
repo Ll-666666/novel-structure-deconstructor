@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.2.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式），并支持分层生成协议的第一、二层。拆解模式完成 0.1.0–0.1.3 的契约加固；生成模式第一层 `global`（一句话 → 全书大纲），第二层 `volume`（由全局大纲展开一卷 → 卷内章纲）。单章/场景构成、语言构成、人味纹理与按包生成正文仍未实现。
+> **当前状态：v0.3.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式），并支持分层生成协议的第一、二、三层。拆解模式完成 0.1.0–0.1.3 的契约加固；生成模式第一层 `global`（一句话 → 全书大纲），第二层 `volume`（由全局大纲展开一卷 → 卷内章纲），第三层 `chapter`（由卷内章纲展开一章 → 单章场景构成）。语言构成、人味纹理与按包生成正文仍未实现。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.2.0）
+## 当前能力（v0.3.0）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -32,6 +32,7 @@
 - 支持 `source_type=generated`：根据一句话设定生成全书大纲层，记录用户约束与 AI 假设，见 `references/generate-outline.md`。
 - 生成模式带 `generation.layer` / `granularity`：长篇先做 `global + volume` 骨架，短篇可 `global + chapter`，为后续分层扩展预留。
 - 第二层 `volume`：由第一层全局大纲展开指定卷/部为卷内章纲（`granularity=chapter`），并记录 `parent` / `scope`。
+- 第三层 `chapter`：由第二层卷内章纲展开指定一章为单章场景构成（`granularity=scene`）。
 
 ## 安装（DeepSeek Harness）
 
@@ -93,7 +94,8 @@ novel-structure-deconstructor/
 └─ examples/
    ├─ original-demo/                # 拆解示例：原文 + 大纲层产物
    ├─ generated-demo/               # 生成第一层示例：一句话设定 + 全书大纲
-   └─ generated-demo-volume/        # 生成第二层示例：由第一卷展开为卷内章纲
+   ├─ generated-demo-volume/        # 生成第二层示例：由第一卷展开为卷内章纲
+   └─ generated-demo-chapter/       # 生成第三层示例：由第一章展开为单章场景
 ```
 
 ## 路线图
@@ -107,8 +109,8 @@ novel-structure-deconstructor/
 | v0.1.4 | 生成模式：`source_type=generated` + `generation` 元数据 + 计划章节 `source_map`；一句话 → 全书大纲层 |
 | v0.1.5 | 第一层正式化：`generation.layer`/`granularity`，长篇按卷/部粒度，短篇按章节粒度；分层生成协议第一层 |
 | v0.2.0 | 第二层：`layer=volume`，由全局大纲展开一卷为卷内章纲；新增 `parent`/`scope`；示例 `generated-demo-volume` |
-| v0.3.0 | 单章/场景构成、语言构成、人味纹理、反 AI 味清单、生成协议与自检清单、语料切分与统计脚本 |
-| v0.4.0 | 校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
+| v0.3.0 | 第三层：`layer=chapter`，由卷内章纲展开一章为单章场景构成；示例 `generated-demo-chapter` |
+| v0.4.0 | 语言构成、人味纹理、反 AI 味清单、生成协议与自检清单、语料切分与统计脚本、校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
 | v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
 
 ## 许可协议

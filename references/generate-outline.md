@@ -1,4 +1,4 @@
-# 大纲层生成方法（v0.2.0）
+# 大纲层生成方法（v0.3.0）
 
 这份文档负责 **生成模式**：把用户的一句话设定扩写为可执行的**全书大纲层** Novel Pack。它与拆解模式共用 `outline.json`，但方向相反：拆解是从已有文本提取，生成是从设定补全。
 
@@ -114,3 +114,20 @@
 6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、锚点自洽；再做一次独立复核。
 
 示例见 `examples/generated-demo-volume/`（把第一层第一卷展开为三章章纲）。
+
+## 9. 第三层：单章场景构成（chapter）
+
+当已有第二层卷内章纲，需要展开其中一章为场景构成时，使用 `layer=chapter`：
+
+1. 输入：一份 `volume` 章纲 + 指定要展开的章节（例如 `ch01`）。
+2. 输出：该章的场景级 Novel Pack：
+   - `generation.layer=chapter`、`generation.granularity=scene`；
+   - `generation.parent` 写上层 volume 大纲的标识/路径；
+   - `generation.scope` 写本章范围（如 `ch01（剑醒）`）；
+   - `source_map` 列本章场景（`ch01-s01…`），`book.total_chapters` 为 1，`coverage.units_total` 为场景数。
+3. 展开到**场景粒度**：每场有功能、推进与出入钩子；`structure.parts` 描述本章内部节拍，`turning_points` 放本章关键转折，`arcs` 放本章微型弧线。
+4. `rhythm.unit_type=scene`，按场景采样；`ending` 是“本章收束 + 章末钩子”，不是全书结局。
+5. 只继承上层锁定设定；需要修改时写进 `assumptions`/`open_questions`。
+6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、场景锚点自洽；再做一次独立复核。
+
+示例见 `examples/generated-demo-chapter/`（把第一章「剑醒」展开为三场场景构成）。

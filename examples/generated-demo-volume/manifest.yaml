@@ -1,5 +1,5 @@
 # Novel Pack 清单（生成示例 · 第二层）
-pack_version: "0.2.0"
+pack_version: "0.3.0"
 book:
   slug: "jian-yu"
   title: "剑语 · 第一卷 入局"
@@ -13,6 +13,6 @@ deconstruction:
   layers_done: ["outline", "volume"]
   layers_planned: ["chapter", "scene", "language", "texture"]
   schema_versions:
-    outline: "0.2.0"
+    outline: "0.3.0"
   generated_at: "2026-12-20"
 notes: "layer=volume；由第一层全局大纲展开第一卷（ch01–ch03），只到章纲粒度。"

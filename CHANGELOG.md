@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
+### Added
+
+- 分层生成协议第三层：`layer=chapter`，由第二层卷内章纲展开一章为单章场景构成（`granularity=scene`）。
+- `generation.granularity` 增加 `scene`。
+- 新增 `examples/generated-demo-chapter/`：把第一章「剑醒」展开为三场场景构成的第三层示例。
+
+### Changed
+
+- `schema_version`/`pack_version` 升级到 `0.3.0`；`generate-outline.md` 增加第三层工作流；SKILL 路由与 README 路线图同步。
+
 ## [0.2.0] - 2026-12-20
 
 ### Added

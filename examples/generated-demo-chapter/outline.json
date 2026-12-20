@@ -1,0 +1,200 @@
+{
+  "schema_version": "0.3.0",
+  "book": {
+    "slug": "jian-yu",
+    "title": "剑语 · 第一章 剑醒",
+    "author": "生成示例",
+    "language": "zh-CN",
+    "source_type": "generated",
+    "total_chapters": 1,
+    "total_words": null
+  },
+  "source_map": [
+    { "anchor": "ch01-s01", "label": "旧剑苏醒" },
+    { "anchor": "ch01-s02", "label": "被迫契约" },
+    { "anchor": "ch01-s03", "label": "第一声剑鸣" }
+  ],
+  "generation": {
+    "premise": "展开第一章「剑醒」：林墨在旧宅中唤醒一柄会说话的旧剑，被它胁迫建立契约，并在第一声剑鸣中窥见灭门夜的残影。",
+    "constraints": [
+      "继承第二层人物与主线",
+      "展开到场景粒度",
+      "章末留钩子"
+    ],
+    "assumptions": [
+      "本章由三场组成：苏醒—契约—剑鸣",
+      "旧剑在 s02 提出任务，s03 用灭门残影胁迫女主接受",
+      "章末钩子指向下一章「门环的记忆」"
+    ],
+    "layer": "chapter",
+    "granularity": "scene",
+    "parent": "examples/generated-demo-volume/outline.json",
+    "scope": "ch01（剑醒）",
+    "status": "draft"
+  },
+  "premise": {
+    "logline": "第一章：林墨在旧宅中唤醒会说话的旧剑青槐，被迫接受追查灭门的契约，并在第一声剑鸣中看见灭门夜的残影。",
+    "dramatic_question": "林墨会不会接受旧剑的契约，卷入一场她本不想追查的旧案？",
+    "theme": "被迫开始：一个无法拒绝的任务，如何成为命运的入口。",
+    "counter_theme": "拒绝契约、关掉旧宅，回到普通生活。",
+    "reader_promise": "开篇以旧剑苏醒、契约与灭门残影三步建立悬疑钩子，并让女主的能力代价第一次显现。"
+  },
+  "structure": {
+    "model": "三场式：s01 唤醒旧剑，s02 被迫契约，s03 第一声剑鸣与钩子。",
+    "pov": "第一人称限知，跟随林墨；旧剑的话以直接引语呈现。",
+    "tense": "线性叙述，过去时间框架；灭门残影为回述性画面。",
+    "parts": [
+      {
+        "id": "p01",
+        "label": "剑醒",
+        "chapters": ["ch01-s01", "ch01-s02", "ch01-s03"],
+        "function": "完成从“发现旧剑”到“接受契约”再到“窥见灭门残影”的推进。",
+        "summary": "林墨在旧宅中唤醒旧剑，旧剑提出追查灭门的任务；林墨被迫接受，并在第一声剑鸣中看见灭门夜的残影。"
+      }
+    ],
+    "turning_points": [
+      {
+        "id": "tp01",
+        "label": "旧剑苏醒",
+        "anchor": "ch01-s01",
+        "what_changes": "沉睡的旧剑在林墨触碰后苏醒，开口说话。",
+        "why_it_matters": "打破日常，把女主拉入超常事件。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp02",
+        "label": "被迫契约",
+        "anchor": "ch01-s02",
+        "what_changes": "旧剑提出追查灭门的任务，林墨由拒绝转为被迫接受。",
+        "why_it_matters": "确立本章与后续追查的主线，也确立女主的被动位置。",
+        "confidence": "medium"
+      }
+    ]
+  },
+  "arcs": [
+    {
+      "id": "arc01",
+      "kind": "main",
+      "name": "林墨：从拒绝到被迫接受",
+      "function": "承载本章的微型人物变化",
+      "question": "林墨能否拒绝旧剑，还是会因灭门残影而接受契约？",
+      "stages": [
+        { "anchor": "ch01-s01", "state": "触碰旧剑，意外将其唤醒。" },
+        { "anchor": "ch01-s02", "state": "听到旧剑的任务，想要拒绝。" },
+        { "anchor": "ch01-s03", "state": "看见灭门残影，被迫接受契约。" }
+      ],
+      "resolution": "林墨接受旧剑契约，代价与灭门残影成为后续章节的悬念。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char01",
+      "name": "林墨",
+      "role": "主角；能听见器物记忆的少女",
+      "want": "摆脱旧剑，回到普通生活",
+      "need": "面对被掩埋的记忆，形成自己的判断",
+      "lie_or_flaw": "害怕记忆，想否认自己与灭门的关系",
+      "arc_summary": "从想要拒绝，到因灭门残影被迫接受契约。",
+      "key_anchors": ["ch01-s01", "ch01-s02", "ch01-s03"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char02",
+      "name": "青槐",
+      "role": "会说话的旧剑；胁迫者",
+      "want": "让林墨接受追查任务",
+      "need": null,
+      "lie_or_flaw": "隐瞒自己与灭门的关系",
+      "arc_summary": "苏醒、提出任务、用残影迫使女主接受。",
+      "key_anchors": ["ch01-s01", "ch01-s02", "ch01-s03"],
+      "confidence": "medium"
+    }
+  ],
+  "themes": [
+    {
+      "id": "theme01",
+      "name": "被迫开始",
+      "statement": "一个无法拒绝的任务，如何成为命运的入口。",
+      "evidence": ["ch01-s02", "ch01-s03"],
+      "confidence": "medium"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "motif01",
+      "name": "旧剑 / 剑鸣",
+      "function": "作为胁迫与记忆入口的双重标记，贯穿本章三场。",
+      "evidence": ["ch01-s01", "ch01-s03"],
+      "confidence": "medium"
+    }
+  ],
+  "ending": {
+    "summary": "本章结束在林墨接受旧剑契约；第一声剑鸣让她看见灭门夜的残影，旧剑的隐瞒初露端倪，钩子指向下一章「门环的记忆」。",
+    "anchors": ["ch01-s03"],
+    "confidence": "medium"
+  },
+  "ledgers": {
+    "setups": [
+      {
+        "id": "setup01",
+        "setup": "旧剑为何在林墨触碰后苏醒。",
+        "planted_at": "ch01-s01",
+        "paid_at": null,
+        "status": "open",
+        "note": "本层不回收，留到后续章节。"
+      }
+    ],
+    "information": [
+      {
+        "id": "info01",
+        "fact": "林墨能听见器物记忆，且读取会付出记忆代价。",
+        "known_by": ["char01", "char02"],
+        "reader_learns_at": "ch01-s01",
+        "characters_learn_at": [
+          { "character": "char01", "at": "prior" },
+          { "character": "char02", "at": "prior" }
+        ],
+        "note": "能力规则在 s01 交代，代价在 s03 第一次显现。"
+      }
+    ]
+  },
+  "rhythm": {
+    "unit_type": "scene",
+    "chapters": [
+      { "anchor": "ch01-s01", "tension": 2, "dominant_emotion": "好奇与不安", "note": "发现旧剑，超常感建立。" },
+      { "anchor": "ch01-s02", "tension": 3, "dominant_emotion": "压迫与抗拒", "note": "旧剑提出任务，冲突升级。" },
+      { "anchor": "ch01-s03", "tension": 4, "dominant_emotion": "冲击与被迫", "note": "灭门残影出现，女主被迫接受，钩子落下。" }
+    ],
+    "patterns": [
+      {
+        "pattern": "用一场感官冲击（剑鸣残影）完成本章决策转折。",
+        "evidence": ["ch01-s03"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "coverage": {
+    "units_total": 3,
+    "units_read": ["ch01-s01", "ch01-s02", "ch01-s03"],
+    "unread_or_unverified": [],
+    "limitations": [
+      "本产物是 chapter 层的单章场景构成，尚未到对白/动作细节。",
+      "场景内对白与动作仍需在写作时细化。"
+    ]
+  },
+  "transferable_rules": [
+    {
+      "id": "rule01",
+      "layer": "outline",
+      "rule": "用一次感官冲击完成章节末的决策转折，并把真相只露出残影。",
+      "apply": "让关键信息以画面/声音等感官形式闪现，不要用叙述讲完真相。",
+      "avoid": "不要让冲击成为纯氛围，要落到人物的具体选择上。",
+      "evidence": ["ch01-s03"],
+      "confidence": "medium",
+      "scope": "悬疑/微奇幻开篇；不适合依赖大段说明的类型。"
+    }
+  ],
+  "open_questions": [
+    "旧剑为何在林墨触碰后苏醒？本层留白。"
+  ]
+}
