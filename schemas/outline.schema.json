@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/novel-structure-deconstructor/schemas/outline.schema.json",
-  "title": "Novel Outline Pack v0.1.2",
+  "title": "Novel Outline Pack v0.1.3",
   "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map；full-text 输入必须提供 ending、themes、motifs。",
   "type": "object",
   "additionalProperties": false,
@@ -20,7 +20,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.2"
+      "const": "0.1.3"
     },
     "book": {
       "type": "object",
@@ -71,7 +71,7 @@
             "null"
           ],
           "minimum": 0,
-          "description": "正文字数；中文按汉字计，不含标题、标点与空白。只有能核对正文时才填写；synopsis/notes 输入必须为 null（平台或简介字数写入 limitations）。"
+          "description": "正文字数；中文按汉字计，包含生僻字/扩展区字符，不含书名、章节标题、题署作者行、末尾落款日期、来源行、标点与空白。只有能核对正文时才填写；synopsis/notes 输入必须为 null（平台或简介字数写入 limitations）。"
         }
       }
     },
@@ -458,7 +458,7 @@
       }
     },
     "ending": {
-      "description": "结局/最后场景。full-text 输入必填：summary 写最后阶段的关键动作、台词或意象（不能只写主题总结或推断），anchors 指向最后场景所在单元。",
+      "description": "结局/最后场景。full-text 输入必填：summary 写最后阶段的关键动作、最后台词/核心意象，以及最后段落中的关键类比或回忆（如把眼前意象叠合到前文意象）；不能只写主题总结或推断，也不能只在 motifs 中记录。main arc 的 resolution 要与这里一致。anchors 指向最后场景所在单元。",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -570,7 +570,7 @@
           }
         },
         "information": {
-          "description": "关键事实/信息差账本，不是事件流水账：只收会改变读者或角色知情状态、伏笔/承诺或故事判断的事实；不要与 parts/arcs 的逐拍动作重复。短篇通常 5–15 条，长篇按信息差扩展；少于“齐全”但守住关键事实更好。",
+          "description": "关键事实/信息差账本，不是事件流水账：只收会改变读者或角色知情状态、伏笔/承诺或故事判断的事实；不要与 parts/arcs 的逐拍动作重复。短篇通常 5–15 条，长篇按信息差扩展；少于“齐全”但守住关键事实更好。每条 fact 只一个故事命题；用分号/多句把多个命题打包会被校验脚本标记。",
           "type": "array",
           "items": {
             "type": "object",
@@ -591,11 +591,11 @@
         "fact": {
           "type": "string",
           "minLength": 1,
-          "description": "只表达一个故事世界命题（一个事件、状态或紧邻因果单元）；不要把多步事件链、谁在何时知道、回述/引述框架或评价性评论打包进 fact；需要引用时保留原字。"
+          "description": "只表达一个故事世界命题（一个事件、状态或紧邻因果单元）；不要把多步事件链、谁在何时知道、回述/引述框架或评价性评论打包进 fact；不要把公开事件与某人的内心状态合并；需要引用时保留原字。不要用分号或第二个句号把多个命题串起来。"
               },
-              "known_by": {
+        "known_by": {
                 "type": "array",
-                "description": "在已覆盖内容结束时，文本明确显示知道该事实的角色 id（characters[].id）；只统计已登记角色，未登记角色写进 note。在场/看见不等于知情，文本未明写看见或知道时不要列入。未知时留空。",
+          "description": "在已覆盖内容结束时，文本明确显示知道该事实的角色 id（characters[].id）；只统计已登记角色，未登记角色写进 note。明确听到/读到/被告知/报告该事实的已登记角色应列入；仅在场但文本未写其看见/听到者不列入；某人的内心状态不因别人在场而共享。未知时留空。",
                 "items": {
                   "type": "string",
                   "minLength": 1

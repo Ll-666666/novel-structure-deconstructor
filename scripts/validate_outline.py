@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate an outline.json against outline.schema.json (subset used by it),
 check anchor existence when source_map/--chapters is available, and run the
-extra semantic checks added in v0.1.1/v0.1.2.
+extra semantic checks added in v0.1.1–v0.1.3 (including fact-atomicity warnings).
 
 Usage:
   python validate_outline.py --outline <outline.json> [--schema <schema.json>] [--chapters <chapters.json>]
@@ -184,6 +184,28 @@ def collect_anchors(data):
     return anchors
 
 
+def _strip_quoted(text):
+    for pattern in (r'“[^”]*”', r'『[^』]*』', r'「[^」]*」', r'"[^"]*"', r'‘[^’]*’'):
+        text = re.sub(pattern, '', text)
+    return text
+
+
+def fact_atomicity_warnings(outline):
+    warnings = []
+    for i, info in enumerate((outline.get("ledgers") or {}).get("information") or []):
+        fact = info.get("fact") or ""
+        stripped = _strip_quoted(fact)
+        if "；" in stripped or ";" in stripped:
+            warnings.append(
+                f"ledgers.information[{i}].fact contains ';' — split into single-proposition facts"
+            )
+        if len(re.findall(r"[。！？!?]", stripped)) > 1:
+            warnings.append(
+                f"ledgers.information[{i}].fact has multiple sentence endings — split into single-proposition facts"
+            )
+    return warnings
+
+
 def semantic_checks(outline, valid_anchors):
     errors = []
     warnings = []
@@ -263,6 +285,7 @@ def semantic_checks(outline, valid_anchors):
                     f"ledgers.information[{i}]: character {char!r} learns at {at!r} but is missing from known_by"
                 )
 
+    warnings.extend(fact_atomicity_warnings(outline))
     return errors, warnings
 
 

@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-20
+
+### Changed
+
+- `schema_version`/`pack_version` 升级到 `0.1.3`；只做语义加固，未改既有字段类型。`ending`、`information.fact`、`known_by` 的字段说明收紧：ending 要承接最后段落对前文意象的类比/回忆；fact 要单命题、公开事件与内心状态分开；明确听到/读到/被告知/报告事实的已登记角色应列入 `known_by`，仅在场而不明确知情者不列入。
+- 校验脚本新增 `information.fact` 打包警告：用分号或多个句号串起的 fact 会被标记；SKILL/参考文档要求处理警告。
+- 风险复核新增：主弧 `resolution` 与 `ending` 一致；事件章节锚点/主语核对；明确得知者与被报告事实的知情范围；生僻字/扩展区计数（如“𬻻”）。
+- 再次明确 `want/need/lie_or_flaw`：推断可写但必须标明，否则用 `null`。
+- 新增 `references/audit-outline.md`：草稿生成后由独立审查者核对引语场景、终章、fact 单命题、`known_by`、字数、主语/事件章节与锚点的清单和提示词；`SKILL.md` 工作流加入独立复核步骤。
+- `total_words` 口径明确为“正文汉字，包含生僻字/扩展区字符，不含书名/章节标题/题署作者/末尾落款日期/来源行/标点空白”。
+
+### Fixed
+
+- 针对 v0.1.2 回归中的 6 个中等问题（ending 缺狼眼、字数漏“𬻻”、information 多命题、known_by 过宽、小D报信错章、赵秀才破费归因）补入对应规则和校验提示；字段与脚本文档术语统一为“主弧/ending/known_by”。
+
 ## [0.1.2] - 2026-12-20
 
 ### Added
