@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.4",
+  "schema_version": "0.1.5",
   "book": {
     "slug": "book-slug",
     "title": "",
@@ -14,6 +14,8 @@
     "premise": "",
     "constraints": [],
     "assumptions": [],
+    "layer": "global",
+    "granularity": "volume",
     "status": "draft"
   },
   "premise": {

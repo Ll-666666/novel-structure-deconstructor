@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-20
+
+### Added
+
+- 生成模式正式化为分层生成协议的**第一层**：`generation.layer`（global/volume/chapter/scene/language/texture）与 `generation.granularity`（volume/chapter/mixed）。
+- 长篇第一层可只规划卷/部（`granularity=volume`），短篇可 `granularity=chapter`；`references/generate-outline.md` 新增第一层使用方式。
+
+### Changed
+
+- `schema_version`/`pack_version` 升级到 `0.1.5`；生成模式的 `generation` 元数据新增必填 `layer` 和可选 `granularity`。
+
 ## [0.1.4] - 2026-12-20
 
 ### Added
