@@ -1,22 +1,27 @@
 ---
 name: novel-structure-deconstructor
-description: 拆解小说的大纲、章纲、单章构成、语言构成与人味纹理，产出可喂给写作 AI 的结构化创作包（Novel Pack），并支持按包生成与审计文本。用于：分析小说结构、提炼作者写法、将小说转成写作约束或提示词、判断并改写 AI 味文本。
+description: 拆解小说的大纲、章纲、单章构成、语言构成与人味纹理，或根据一句话设定生成全书大纲，产出可喂给写作 AI 的结构化创作包（Novel Pack）。用于：分析小说结构、提炼作者写法、把小说转成写作约束或提示词、根据设定生成大纲、判断并改写 AI 味文本。
 ---
 
 # 小说结构拆解器（Novel Structure Deconstructor）
 
 目标：把一本小说拆成**可迁移的写作依据**（Novel Pack），让另一个 AI 在没有原文的情况下，也能按相同的结构、章法、语感和“人味”约束写出新文本。产物不是读后感，也不是剧情缩写。
 
+## 模式选择
+
+- **拆解模式**：用户提供已有文本（全文、分章、梗概、研究摘要、笔记），要求“拆解/分析”时，按下面的工作流执行，读 `references/deconstruct-outline.md`。
+- **生成模式**：用户提供一句话设定或点子，要求“生成大纲/结构”时，读 `references/generate-outline.md`，输出 `source_type=generated` 的 Novel Pack；不要套用下面的拆解工作流。
+
 ## 当前版本范围
 
-- v0.1.3 已实现：**全书大纲层（含 0.1.3 精度加固）**。加固内容包括：锚点格式校验、synopsis/notes 的 `source_map`、按角色记录获知状态、结构化节律模式、“事实/推断/评价/未知”的标注纪律；新增 full-text 必需的 `ending`/`themes`/`motifs`，人物可写 `null` 未说明字段，规则/人物/主题/母题使用解释性置信度，并附带校验脚本。v0.1.3 进一步要求 fact 单命题、公开事件与内心状态分开、明确得知者纳入 `known_by`、终章同位意象与主线 resolution 一致、主语/事件章节锚点核对，并推荐独立复核。
+- v0.1.4 已实现：**全书大纲层（拆解 + 生成两个模式）**。拆解模式保留 v0.1.3 的全部精度加固；生成模式新增 `source_type=generated`、`generation` 元数据（premise/constraints/assumptions）、计划章节 `source_map`，并复用 Novel Pack 字段生成“一句话 → 全书大纲”。章纲、单章/场景构成、语言构成、人味纹理与按包生成正文仍未实现。
 - 尚未实现：章纲、单章构成、语言构成、人味纹理、按包生成、文本审计。用户需要这些时，先说明当前只完成大纲层；不要引用尚不存在的参考文件，也不要把大纲层包装成完整拆解。
 - 详细方法与字段定义：`references/deconstruct-outline.md`
 - 输出契约：`schemas/outline.schema.json`
 - 空白模板：`templates/manifest.yaml`、`templates/outline.json`
 - 完整示例：`examples/original-demo/`
 
-## 工作流程：全书大纲层
+## 工作流程（拆解模式）：全书大纲层
 
 1. **确认输入**：弄清楚原文在哪里、以什么形式提供（全文、分章文本、梗概、研究摘要、笔记），以及语言、章数与来源。
    - 只有全文/分章文本才能声称读了原书；`partial-text` 要写明缺哪些单元。
@@ -66,9 +71,11 @@ description: 拆解小说的大纲、章纲、单章构成、语言构成与人�
 | 资源 | 何时读 |
 |---|---|
 | `references/deconstruct-outline.md` | 执行大纲层拆解前 |
+| `references/generate-outline.md` | 执行“一句话 → 大纲”生成前 |
 | `references/audit-outline.md` | 草稿完成后的独立复核（高风险清单与审查提示词） |
 | `schemas/outline.schema.json` | 写 `outline.json` 或校验时 |
 | `templates/outline.json` | 需要空白骨架时 |
 | `templates/manifest.yaml` | 新建创作包时 |
 | `examples/original-demo/` | 需要参考一个完整大纲层示例时 |
+| `examples/generated-demo/` | 需要参考生成模式的输入与产物时 |
 | `scripts/validate_outline.py` | 写完 `outline.json` 后做自动校验（可选但推荐） |

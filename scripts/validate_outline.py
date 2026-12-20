@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate an outline.json against outline.schema.json (subset used by it),
 check anchor existence when source_map/--chapters is available, and run the
-extra semantic checks added in v0.1.1–v0.1.3 (including fact-atomicity warnings).
+extra semantic checks added in v0.1.1–v0.1.4 (including fact-atomicity warnings).
 
 Usage:
   python validate_outline.py --outline <outline.json> [--schema <schema.json>] [--chapters <chapters.json>]
@@ -247,6 +247,11 @@ def semantic_checks(outline, valid_anchors):
                 "synopsis/notes input: rhythm.unit_type is %r; expected source-unit or mixed"
                 % rhythm.get("unit_type")
             )
+    elif source_type == "generated":
+        if book.get("total_words") is not None:
+            errors.append("total_words must be null for generated input")
+        if not outline.get("generation"):
+            errors.append("generation metadata is required for generated input")
     elif valid_anchors is not None and any(a.startswith("src") for a in valid_anchors):
         # full-text with no chapters can still legitimately use src; mapping is required
         if not source_map_anchors:

@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-20
+
+### Added
+
+- 新增生成模式：`book.source_type` 支持 `generated`，顶层 `generation` 元数据记录 `premise/constraints/assumptions/status`。
+- 新增 `references/generate-outline.md`：一句话设定 → 全书大纲层的方法、字段语义、工作流、硬性规则与自检。
+- 新增 `examples/generated-demo/`：一句话设定的生成示例。
+
+### Changed
+
+- `schema_version`/`pack_version` 升级到 `0.1.4`；生成模式必须提供 `generation`、`source_map`、`ending`、`themes`、`motifs`，`total_words` 为 `null`。
+- `SKILL.md` 增加模式路由（拆解 / 生成）与生成模式入口；`README`、模板、示例版本同步。
+- 校验脚本增加生成模式分支：检查 `total_words=null`、`generation` 存在及计划章节锚点。
+
 ## [0.1.3] - 2026-12-20
 
 ### Changed

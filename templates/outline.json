@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.3",
+  "schema_version": "0.1.4",
   "book": {
     "slug": "book-slug",
     "title": "",
@@ -10,6 +10,12 @@
     "total_words": null
   },
   "source_map": [],
+  "generation": {
+    "premise": "",
+    "constraints": [],
+    "assumptions": [],
+    "status": "draft"
+  },
   "premise": {
     "logline": "",
     "dramatic_question": "",

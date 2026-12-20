@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.1.3（开发中）** — 已实现「全书大纲」层，并完成 0.1.0–0.1.2 的契约加固；新增结局、主题、意象层、解释性置信度、自动校验脚本与独立复核指南。v0.1.3 进一步收紧信息账本单命题、知情边界、结尾同位意象与事件锚点/主语核对。章纲、单章构成、语言构成、人味纹理与生成/审计模式在路线中；当前 `SKILL.md` 不提供这些能力。
+> **当前状态：v0.1.4（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式）。拆解模式完成 0.1.0–0.1.3 的契约加固；生成模式支持根据一句话设定生成全书大纲。章纲、单章构成、语言构成、人味纹理与按包生成正文仍未实现。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.1.3）
+## 当前能力（v0.1.4）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -29,6 +29,7 @@
 - 附带 `scripts/validate_outline.py`，可对 schema、锚点映射、setup 条件、知情人字段做机械校验。
 - 校验脚本还会提示用分号/多句打包的 `information.fact`；方法与风险复核要求公开事件与人物内心状态分开、旁观者不因在场被写成知情者。
 - 提供 `references/audit-outline.md`：独立复核清单与提示词，建议草稿完成后另起只读审查者核对引语、终章、fact 单命题、known_by、字数与锚点。
+- 支持 `source_type=generated`：根据一句话设定生成全书大纲层，记录用户约束与 AI 假设，见 `references/generate-outline.md`。
 
 ## 安装（DeepSeek Harness）
 
@@ -66,6 +67,8 @@ python scripts/validate_outline.py --outline packs/<book-slug>/outline.json
 
 如能提供章节表或让 `outline.json` 带 `source_map`，脚本还会检查锚点是否存在；没有这两者时，仍会检查 schema、锚点格式与账本一致性。脚本不能替代内容核对（说话场合、时间线、主题/意象是否误读仍需人工/Agent 复核）。
 
+生成模式（`source_type=generated`）无需章节表：`source_map` 就是计划章节列表，脚本会同时检查 `generation` 元数据、`total_words=null` 与生成锚点自洽。
+
 ## 仓库结构
 
 ```
@@ -76,6 +79,7 @@ novel-structure-deconstructor/
 ├─ .gitignore
 ├─ references/
 │  ├─ deconstruct-outline.md        # 大纲层方法与字段定义
+│  ├─ generate-outline.md           # 生成模式（一句话 → 大纲）方法
 │  └─ audit-outline.md              # 独立复核清单与提示词
 ├─ schemas/
 │  └─ outline.schema.json           # outline.json 输出契约
@@ -85,7 +89,8 @@ novel-structure-deconstructor/
 ├─ scripts/
 │  └─ validate_outline.py           # 自动校验脚本（schema/锚点/账本一致性）
 └─ examples/
-   └─ original-demo/                # 原创示例：原文 + 大纲层产物
+   ├─ original-demo/                # 拆解示例：原文 + 大纲层产物
+   └─ generated-demo/               # 生成示例：一句话设定 + 大纲层产物
 ```
 
 ## 路线图
@@ -96,6 +101,7 @@ novel-structure-deconstructor/
 | v0.1.1 | 大纲层契约加固：锚点格式、`source_map`、信息账本按角色记录、节律模式结构化、推断纪律与示例修订 |
 | v0.1.2 | 大纲层增强：`ending`/`themes`/`motifs`、人物 `null` 字段、解释性置信度、风险复核清单、自带校验脚本 |
 | v0.1.3 | 精度加固：信息账本单命题/知情边界、结尾同位意象与 main resolution 一致、事件章节/主语核对、字数口径、校验脚本补充、独立复核指南 |
+| v0.1.4 | 生成模式：`source_type=generated` + `generation` 元数据 + 计划章节 `source_map`；一句话 → 全书大纲层 |
 | v0.2.0 | 章纲、单章/场景构成、语料切分与统计脚本 |
 | v0.3.0 | 语言构成、人味纹理、反 AI 味清单、生成协议与自检清单 |
 | v0.4.0 | 校验脚本增强、GitHub Actions、多类型示例与盲测对比 |

@@ -1,0 +1,84 @@
+# 大纲层生成方法（v0.1.4）
+
+这份文档负责 **生成模式**：把用户的一句话设定扩写为可执行的**全书大纲层** Novel Pack。它与拆解模式共用 `outline.json`，但方向相反：拆解是从已有文本提取，生成是从设定补全。
+
+## 0. 何时使用
+
+- 用户说“根据这句话/这个点子生成一份大纲/结构”时，使用本模式。
+- 用户提供已有小说全文/梗概/笔记并要求“拆解”时，使用 `references/deconstruct-outline.md`，不要混用。
+
+生成模式输出的是**全书大纲层**，不是正文，也不是逐章细纲。逐章/场景层（章纲）在后续版本实现。
+
+## 1. 输入契约
+
+- 必填：`generation.premise`（用户原始一句话/一小段）。
+- 可选约束，尽量先问或从请求中提取，写入 `generation.constraints`：
+  - 类型/媒介、平台/受众；
+  - 篇幅与章节数；
+  - 视角/时态；
+  - 感情线与人物关系（单女主、群像、无 CP 等）；
+  - 结构偏好（三幕、章回、单元、双线、非线性）；
+  - 主题、情绪、读者承诺（爽点/虐点/氛围）；
+  - 必须出现/禁止出现的情节元素；
+  - 结局类型（闭合/开放/反转）。
+- 信息不足时用合理默认值补全，写入 `generation.assumptions`；不要卡住不生成。对影响方向的关键空白，可在 `open_questions` 列出并给出默认方案。
+
+## 2. 输出契约
+
+复用拆解模式的 `outline.json`，但语义如下：
+
+| 字段 | 拆解模式 | 生成模式 |
+|---|---|---|
+| `book.source_type` | `full-text`/`partial-text`/`synopsis`/`notes` | `generated` |
+| `source_map` | 源文本单元映射 | **计划章节/部分映射**：`anchor` 是计划章 `ch01…`，`label` 是章节标题或功能 |
+| `premise` | 从原文提炼 | 从设定与约束设计 |
+| `structure` | 描述实际结构 | 设计结构：model/pov/tense/parts/turning_points |
+| `arcs` | 原文故事线 | 设计主线/支线/关系线 |
+| `characters` | 原文人物 | 设计人物：want/need/lie_or_flaw 与弧线 |
+| `ledgers.setups` | 原文伏笔/回收 | 设计伏笔—回收，保证 `paid/open/abandoned` 自洽 |
+| `ledgers.information` | 原文信息差 | **设计信息差**：谁在何时知道什么，制造悬念/反讽/误会 |
+| `themes`/`motifs` | 原文主题/意象 | 预先设定主题与反复意象，让结构有抓手 |
+| `ending` | 原文结局 | 设计结局，回应 dramatic_question，或明确开放 |
+| `transferable_rules` | 提炼可迁移写法 | **本作要执行的结构机制**；`apply`/`avoid`/`scope` 照写，`evidence` 指向计划章节 |
+| `coverage` | 源覆盖范围 | 计划范围：`units_total` 是计划总章数，`units_read` 是已展开到章节级锚点的单元，`limitations` 写尚未展开/未定部分 |
+
+`confidence` 在生成模式表示**设计确定度**：`high` 为用户要求或已敲定，`medium` 为拟定方案，`low` 为待定/可选。`characters`/`transferable_rules`/`themes`/`motifs` 仍使用 `interpretive_confidence`（`medium`/`low`）。
+
+## 3. 工作流
+
+1. **解析设定**：把 `premise` 拆成“已锁定事实 + 待补全空白”；用户约束原样保留。
+2. **定读者承诺**：决定类型、情绪、看点，写 `premise.reader_promise`。
+3. **定结构与篇幅**：选结构模型，划 `parts`，定章数/节奏比例。
+4. **定人物**：主角 want/need/flaw、阻力、镜像/群像，起终点弧线。
+5. **定转折点**：按结构排 3–7 个方向性变化，每个都改变目标/风险/关系。
+6. **种伏笔与信息差**：填 `ledgers.setups` 与 `ledgers.information`，让悬念、反转、误会可追踪。
+7. **定主题与意象**：写 `themes`、`motifs`，与结构/人物/结局互相咬合。
+8. **自检 + 独立复核**：内部一致、无矛盾、伏笔有回收、结局回答主线问题；跑 `scripts/validate_outline.py`；再按 `references/audit-outline.md` 独立复核（生成模式侧重约束遵守与内部自洽，不查“原文依据”）。
+
+## 4. 硬性规则
+
+1. **约束优先**：用户说“单女主/不写死主角/HE”等，必须遵守；要改动只能写进 `assumptions` 或提问。
+2. **允许补全，禁止矛盾**：可以生成人物和情节，但同一事实前后一致。
+3. **可追溯**：区分“用户给定 / AI 创作 / 未定”，不把补全伪装成要求。
+4. **可执行**：规则和结构要能落地成“怎么写”，不要形容词空话。
+5. **结局闭环**：`ending` 回应 `dramatic_question`，或明确开放并给可执行的开放方式。
+6. **不搬运**：不套用已有作品的人物/情节，只生成结构。
+7. **锚点自洽**：所有 `chNN` 都在 `source_map` 中；转折点、弧线阶段、伏笔、信息差、节律采样按阅读顺序落在对应章。
+8. **默认假设透明**：信息不足用默认值并写进 `assumptions`；关键空白列入 `open_questions`。
+
+## 5. 自检清单
+
+- [ ] `source_type=generated`；`generation.premise/constraints/assumptions` 已填；用户约束没有丢失。
+- [ ] `total_words=null`；`source_map` 至少一条；`ending`/`themes`/`motifs` 已填且有锚点。
+- [ ] `structure.model/pov/tense` 明确；`parts` 覆盖计划章节且不重叠；`turning_points` 3–7 个且改变方向。
+- [ ] 主角 want/need/lie_or_flaw 与弧线自洽；人物关系与支线可追踪；未知动机写 `null`。
+- [ ] `setups` 每个伏笔有 `planted_at` 和明确的 `paid/open/abandoned`；`paid` 有回收锚点。
+- [ ] `information` 每条一个命题；`known_by`/`characters_learn_at` 一致；信息差设计成可执行的悬念/反讽。
+- [ ] `themes`/`motifs` 与结构、人物、结局咬合，不是装饰。
+- [ ] `ending` 回答主线问题或明确开放；主线 `resolution` 与 `ending` 一致。
+- [ ] 规则/人物/主题/母题使用 `interpretive_confidence`；生成锚点全部可校验。
+- [ ] 已运行 `scripts/validate_outline.py` 且无错误/警告；已做独立复核。
+
+## 6. 最小示例
+
+见 `examples/generated-demo/`：一句话设定“能听见器物记忆的少女被会说话的旧剑胁迫，追查十年前灭门真相”，生成一份 10 章的大纲层 Novel Pack。示例可作为生成粒度与约束记录方式的参考。

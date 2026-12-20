@@ -1,0 +1,18 @@
+# Novel Pack 清单（生成示例）
+pack_version: "0.1.4"
+book:
+  slug: "jian-yu"
+  title: "剑语"
+  author: "生成示例"
+  language: "zh-CN"
+source:
+  type: "generated"
+  copyright_note: "本包为 AI 根据用户一句话设定生成的大纲，不含现有作品原文。"
+  provided_as: "examples/generated-demo/prompt.md"
+deconstruction:
+  layers_done: ["outline"]
+  layers_planned: ["chapters", "scenes", "language", "texture"]
+  schema_versions:
+    outline: "0.1.4"
+  generated_at: "2026-12-20"
+notes: "source_type=generated；仅生成全书大纲层，尚未展开逐章场景与正文。"

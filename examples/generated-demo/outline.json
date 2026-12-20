@@ -1,0 +1,419 @@
+{
+  "schema_version": "0.1.4",
+  "book": {
+    "slug": "jian-yu",
+    "title": "剑语",
+    "author": "生成示例",
+    "language": "zh-CN",
+    "source_type": "generated",
+    "total_chapters": 10,
+    "total_words": null
+  },
+  "source_map": [
+    { "anchor": "ch01", "label": "剑醒" },
+    { "anchor": "ch02", "label": "门环的记忆" },
+    { "anchor": "ch03", "label": "假盟友" },
+    { "anchor": "ch04", "label": "第一次反转" },
+    { "anchor": "ch05", "label": "血衣" },
+    { "anchor": "ch06", "label": "对峙" },
+    { "anchor": "ch07", "label": "断剑的真相" },
+    { "anchor": "ch08", "label": "毁约" },
+    { "anchor": "ch09", "label": "公开真相" },
+    { "anchor": "ch10", "label": "余音" }
+  ],
+  "generation": {
+    "premise": "一个能听见器物记忆的少女，被一柄会说话的旧剑胁迫，去追查十年前灭门的真相。",
+    "constraints": [
+      "悬疑 + 微奇幻",
+      "单女主，不写死女主",
+      "第一人称限知，器物记忆用第三视角插叙",
+      "开放式留白结尾"
+    ],
+    "assumptions": [
+      "计划约 10 章，走三幕式与单元线索结合",
+      "女主能力有代价：读取记忆会侵蚀自己的记忆",
+      "旧剑是灭门夜的凶器，且对真相有所隐瞒",
+      "真凶另有其人，旧剑只是被利用的器灵"
+    ],
+    "status": "draft"
+  },
+  "premise": {
+    "logline": "能听见器物记忆的少女林墨，被一柄会说话的旧剑青槐胁迫，去追查十年前林家灭门的真相；她越接近真相，越发现旧剑隐瞒的才是关键。",
+    "dramatic_question": "林墨能否在旧剑的复仇契约里保住自己的判断，查明灭门真凶，并决定是否复仇？",
+    "theme": "记忆是证据还是操控：被他人叙述的过去，能否替代一个人自己的判断。",
+    "counter_theme": "让过去沉睡、放弃追查，才能继续活下去。",
+    "reader_promise": "悬疑 + 微奇幻：读者期待由一件件器物拼出的记忆真相，也期待林墨在旧剑胁迫下最终夺回选择权。"
+  },
+  "structure": {
+    "model": "三幕式与单元线索结合：ch01–03 入局查证，ch04–06 反转升级，ch07–09 揭底对决，ch10 收束；每章以一件器物的记忆推进。",
+    "pov": "第一人称限知，跟随林墨；器物记忆以第三视角插叙。",
+    "tense": "线性叙述，过去时间框架；记忆段落为回述。",
+    "parts": [
+      {
+        "id": "p01",
+        "label": "入局",
+        "chapters": ["ch01", "ch02", "ch03"],
+        "function": "建立女主能力、旧剑契约和查案方向，引入假盟友。",
+        "summary": "林墨被会说话的旧剑青槐缠上，被迫读取器物记忆；第一件器物指向十年前灭门，沈砚以盟友身份出现。"
+      },
+      {
+        "id": "p02",
+        "label": "反转",
+        "chapters": ["ch04", "ch05", "ch06"],
+        "function": "让女主的既有判断动摇：受害者与加害者身份发生反转，冲突升级。",
+        "summary": "第二、三件器物的记忆显示林家灭门另有隐情，林墨与旧剑、沈砚之间出现裂痕，并第一次与仇人线索正面对峙。"
+      },
+      {
+        "id": "p03",
+        "label": "揭底",
+        "chapters": ["ch07", "ch08", "ch09"],
+        "function": "揭晓旧剑的真实身份、沈砚的立场与真凶，女主夺回选择权并公开真相。",
+        "summary": "断剑的记忆揭示旧剑是灭门凶器且被利用；林墨毁约，不再按剑的指示复仇，最终查明并公开真凶。"
+      },
+      {
+        "id": "p04",
+        "label": "收束",
+        "chapters": ["ch10"],
+        "function": "以留白收束主线，保留旧剑执念的余音。",
+        "summary": "真相公开后，林墨选择不杀；青槐的执念部分得到回应后沉寂，剑身留下裂痕，暗示它仍会引诱下一个人。"
+      }
+    ],
+    "turning_points": [
+      {
+        "id": "tp01",
+        "label": "旧剑胁迫",
+        "anchor": "ch01",
+        "what_changes": "林墨从普通能力者变成旧剑的执剑人，必须按剑的指令追查灭门。",
+        "why_it_matters": "启动主线，并把“查真相”从主动选择变成被动契约。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp02",
+        "label": "受害者即加害者",
+        "anchor": "ch04",
+        "what_changes": "器物记忆显示林家灭门可能与家族内鬼有关，女主对“受害者”的认知开始动摇。",
+        "why_it_matters": "把复仇方向从外部仇人转向内部，制造第一次反转。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp03",
+        "label": "旧剑的真相",
+        "anchor": "ch07",
+        "what_changes": "断剑记忆揭示青槐是灭门凶器，且一直隐瞒自己与真凶的关系。",
+        "why_it_matters": "女主的胁迫者同时是证据本身，揭示“证据可能是操控”。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp04",
+        "label": "毁约",
+        "anchor": "ch08",
+        "what_changes": "林墨拒绝按旧剑的要求杀人，主动斩断与剑的契约。",
+        "why_it_matters": "把外部胁迫转回女主的选择权，回应对记忆与操控的主题。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp05",
+        "label": "公开真相与留白",
+        "anchor": "ch10",
+        "what_changes": "真凶被公开，但旧剑的执念未彻底消失，留下开放的余音。",
+        "why_it_matters": "完成主线问题，并用未闭合的诱惑维持余味。",
+        "confidence": "medium"
+      }
+    ]
+  },
+  "arcs": [
+    {
+      "id": "arc01",
+      "kind": "main",
+      "name": "林墨：追查真相与夺回选择",
+      "function": "承载主线问题与主题变化",
+      "question": "林墨能否不被旧剑操控，查明灭门真凶并做出自己的选择？",
+      "stages": [
+        { "anchor": "ch01", "state": "被旧剑胁迫，被动开始查案。" },
+        { "anchor": "ch04", "state": "记忆出现反转，开始怀疑旧剑给出的方向。" },
+        { "anchor": "ch08", "state": "毁约，拒绝执行旧剑的复仇指令。" },
+        { "anchor": "ch10", "state": "公开真相，选择不杀，留下开放性收束。" }
+      ],
+      "resolution": "林墨查明真凶并公开真相，不再依赖旧剑的叙事；旧剑执念未散，作为余音保留。"
+    },
+    {
+      "id": "arc02",
+      "kind": "subplot",
+      "name": "青槐：被利用的器灵",
+      "function": "承担“记忆即操控”的反题，并提供反转的机关",
+      "question": "青槐为何隐瞒自己与灭门的关系？它要的是复仇还是解脱？",
+      "stages": [
+        { "anchor": "ch01", "state": "以胁迫者身份出现，给出查案指令。" },
+        { "anchor": "ch07", "state": "被揭示为灭门凶器，且隐瞒真凶身份。" },
+        { "anchor": "ch10", "state": "执念部分回应后沉寂，留下裂痕与余音。" }
+      ],
+      "resolution": "青槐没有得到它想要的复仇，但执念未被彻底解决，成为开放式余音。"
+    },
+    {
+      "id": "arc03",
+      "kind": "subplot",
+      "name": "沈砚：假盟友",
+      "function": "制造信息差与误导，揭示后被女主识破",
+      "question": "沈砚接近林墨是保护还是利用？",
+      "stages": [
+        { "anchor": "ch03", "state": "以盟友身份出现，主动提供线索。" },
+        { "anchor": "ch06", "state": "立场出现裂痕，其线索开始与器物记忆矛盾。" },
+        { "anchor": "ch08", "state": "被识破是在替旧剑测试林墨。" }
+      ],
+      "resolution": "沈砚的立场被揭穿，其行为为女主的“判断 vs 操控”主题服务。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char01",
+      "name": "林墨",
+      "role": "主角；能听见器物记忆的少女",
+      "want": "查清林家灭门真相并活下去",
+      "need": "不被旧剑的叙事操控，形成自己的判断",
+      "lie_or_flaw": "害怕面对自己的记忆，想借他人之口确认过去",
+      "arc_summary": "从被动执剑到毁约夺回选择权，最终公开真相并选择不杀。",
+      "key_anchors": ["ch01", "ch04", "ch08", "ch10"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char02",
+      "name": "青槐",
+      "role": "会说话的旧剑；灭门夜的凶器与器灵",
+      "want": "借林墨完成复仇",
+      "need": "承认自己也是被利用的器灵，而非正义复仇者",
+      "lie_or_flaw": "隐瞒自己与真凶的关系，把操控包装成指引",
+      "arc_summary": "从胁迫者被揭示为凶器，执念部分回应后沉寂，留下余音。",
+      "key_anchors": ["ch01", "ch07", "ch10"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char03",
+      "name": "沈砚",
+      "role": "假盟友 / 旧剑的测试者",
+      "want": "完成旧剑交给的测试",
+      "need": null,
+      "lie_or_flaw": "以盟友身份隐瞒真实立场",
+      "arc_summary": "接近林墨提供误导性线索，最终被识破。",
+      "key_anchors": ["ch03", "ch06", "ch08"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char04",
+      "name": "林珩",
+      "role": "林家旧仆 / 灭门真凶线索",
+      "want": "掩盖当年真相",
+      "need": null,
+      "lie_or_flaw": "以忠仆身份伪装，实为内鬼",
+      "arc_summary": "作为隐藏真凶，在 ch09 被公开。",
+      "key_anchors": ["ch04", "ch09"],
+      "confidence": "medium"
+    }
+  ],
+  "themes": [
+    {
+      "id": "theme01",
+      "name": "记忆与操控",
+      "statement": "被他人叙述的过去可能是操控：林墨需要把器物记忆当成证据，而不是当成既定结论。",
+      "evidence": ["ch01", "ch04", "ch07"],
+      "confidence": "medium"
+    },
+    {
+      "id": "theme02",
+      "name": "复仇的代价",
+      "statement": "复仇是否正义、是否值得，取决于谁定义复仇；旧剑的复仇把林墨推向与自身判断的冲突。",
+      "evidence": ["ch08", "ch10"],
+      "confidence": "medium"
+    },
+    {
+      "id": "theme03",
+      "name": "器物承载的历史",
+      "statement": "旧物保存的只是片段，真相需要多重记忆与当下选择共同拼接。",
+      "evidence": ["ch02", "ch05", "ch07"],
+      "confidence": "medium"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "motif01",
+      "name": "旧剑青槐",
+      "function": "控制与真相的双重标记：既是胁迫者，又是证据本身。",
+      "evidence": ["ch01", "ch07", "ch10"],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif02",
+      "name": "器物记忆（碎片）",
+      "function": "以残缺画面推进真相，同时让女主付出记忆代价。",
+      "evidence": ["ch02", "ch05", "ch07"],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif03",
+      "name": "火光 / 灭门夜",
+      "function": "反复回放的原始创伤，把真相与情绪绑在一起。",
+      "evidence": ["ch04", "ch07", "ch09"],
+      "confidence": "medium"
+    }
+  ],
+  "ending": {
+    "summary": "林墨公开真凶林珩的身份，没有按旧剑的要求杀人；青槐的执念部分得到回应后沉寂，剑身留下裂痕，暗示它仍会引诱下一个人。结尾保留开放：林墨是否继续使用能力、旧剑是否会被再次唤醒，均未定。",
+    "anchors": ["ch10"],
+    "confidence": "medium"
+  },
+  "ledgers": {
+    "setups": [
+      {
+        "id": "setup01",
+        "setup": "旧剑青槐为何有意识，并能记得灭门夜。",
+        "planted_at": "ch01",
+        "paid_at": "ch07",
+        "status": "paid",
+        "note": "ch07 断剑记忆揭示它是灭门凶器，意识与执念来源得到解释。"
+      },
+      {
+        "id": "setup02",
+        "setup": "林墨读取器物记忆会侵蚀自己的记忆。",
+        "planted_at": "ch01",
+        "paid_at": "ch09",
+        "status": "paid",
+        "note": "ch09 她为读取关键记忆付出记忆代价，影响最终选择。"
+      },
+      {
+        "id": "setup03",
+        "setup": "灭门夜的三件器物：门环、血衣、断剑。",
+        "planted_at": "ch02",
+        "paid_at": "ch07",
+        "status": "paid",
+        "note": "三件器物在 ch02/ch05/ch07 分别揭示线索，拼出完整真相。"
+      },
+      {
+        "id": "setup04",
+        "setup": "沈砚为何知道过多，且总在关键处引导林墨。",
+        "planted_at": "ch03",
+        "paid_at": "ch08",
+        "status": "paid",
+        "note": "ch08 被识破为旧剑的测试者。"
+      }
+    ],
+    "information": [
+      {
+        "id": "info01",
+        "fact": "林墨能听见器物记忆，但每次读取都会短暂失去一段自己的记忆。",
+        "known_by": ["char01", "char02"],
+        "reader_learns_at": "ch01",
+        "characters_learn_at": [
+          { "character": "char01", "at": "prior" },
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "unknown" },
+          { "character": "char04", "at": "unknown" }
+        ],
+        "note": "能力与代价是主线规则；沈砚与林珩是否知情未定。"
+      },
+      {
+        "id": "info02",
+        "fact": "旧剑青槐是灭门夜的凶器，并隐瞒自己与真凶的关系。",
+        "known_by": ["char01", "char02"],
+        "reader_learns_at": "ch07",
+        "characters_learn_at": [
+          { "character": "char02", "at": "prior" },
+          { "character": "char01", "at": "ch07" },
+          { "character": "char03", "at": "unknown" },
+          { "character": "char04", "at": "unknown" }
+        ],
+        "note": "ch07 由断剑记忆揭示；这是“证据可能是操控”的关键反转。"
+      },
+      {
+        "id": "info03",
+        "fact": "沈砚接近林墨是在替旧剑测试她，并非单纯盟友。",
+        "known_by": ["char01", "char02", "char03"],
+        "reader_learns_at": "ch06",
+        "characters_learn_at": [
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char01", "at": "ch08" },
+          { "character": "char04", "at": "unknown" }
+        ],
+        "note": "读者在 ch06 先于林墨察觉裂痕，形成悬念与反讽。"
+      },
+      {
+        "id": "info04",
+        "fact": "林家灭门的主谋是旧仆林珩，而非旧剑或外部仇家。",
+        "known_by": ["char01", "char02", "char03"],
+        "reader_learns_at": "ch09",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch09" },
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char04", "at": "unknown" }
+        ],
+        "note": "最终真相在 ch09 公开；林珩的知情状态文本未明写。"
+      }
+    ]
+  },
+  "rhythm": {
+    "unit_type": "chapter",
+    "chapters": [
+      { "anchor": "ch01", "tension": 3, "dominant_emotion": "压迫与被迫", "note": "旧剑契约建立，外部压力为主。" },
+      { "anchor": "ch04", "tension": 4, "dominant_emotion": "动摇与怀疑", "note": "第一次反转，女主开始质疑剑的叙事。" },
+      { "anchor": "ch07", "tension": 5, "dominant_emotion": "真相的冲击", "note": "断剑记忆揭示旧剑身份，全篇最高压力。" },
+      { "anchor": "ch10", "tension": 4, "dominant_emotion": "释然与余悸", "note": "公开真相后收束，保留开放性余音。" }
+    ],
+    "patterns": [
+      {
+        "pattern": "以一件器物的记忆作为单章推进器，使线索碎片化而可控。",
+        "evidence": ["ch02", "ch05", "ch07"],
+        "confidence": "medium"
+      },
+      {
+        "pattern": "让“证据”本身同时是操控源，把查案推进与人物关系拉扯绑定。",
+        "evidence": ["ch04", "ch07", "ch08"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "coverage": {
+    "units_total": 10,
+    "units_read": ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08", "ch09", "ch10"],
+    "unread_or_unverified": [],
+    "limitations": [
+      "生成模式只到全书大纲层，尚未展开逐章场景、对话和正文。",
+      "人物动机与部分线索为拟定假设，需在写作时再逐章细化。"
+    ]
+  },
+  "transferable_rules": [
+    {
+      "id": "rule01",
+      "layer": "outline",
+      "rule": "用一件会说话的器物承载被隐瞒的信息差，让女主通过器物记忆逐步逼近真相。",
+      "apply": "让器物既提供证据又隐瞒关键信息；每一段记忆只放一部分，逐步拼出反转。",
+      "avoid": "不要让器物一次讲完真相，也不要把器物写成全知旁白。",
+      "evidence": ["ch01", "ch07"],
+      "confidence": "medium",
+      "scope": "悬疑/微奇幻/单元线索；不适合需要快速直给真相的强情节。"
+    },
+    {
+      "id": "rule02",
+      "layer": "outline",
+      "rule": "把反转落在“受害者与加害者”同一件器物上，让证据与操控重叠。",
+      "apply": "让关键器物既是女主追查的线索，又是反派/胁迫者隐藏的真相载体。",
+      "avoid": "不要让反转完全来自外部巧合，或让女主没有任何判断空间。",
+      "evidence": ["ch04", "ch07"],
+      "confidence": "medium",
+      "scope": "带有身份反转、操控叙事的悬疑结构。"
+    },
+    {
+      "id": "rule03",
+      "layer": "outline",
+      "rule": "结尾让器物留下未闭合的诱惑，维持余味。",
+      "apply": "主线真相闭环，但让旧剑的执念或能力代价留下可继续的方向。",
+      "avoid": "不要用大团圆冲淡主题，也不要把开放写成“没写完”。",
+      "evidence": ["ch10"],
+      "confidence": "medium",
+      "scope": "开放式/余味型结尾；需要强闭环的类型不适用。"
+    }
+  ],
+  "open_questions": [
+    "旧剑的执念应被满足、销毁还是封存？示例选择开放式保留。",
+    "林墨的能力是否有可逆/治愈的可能？示例未定，留作续作钩子。"
+  ]
+}

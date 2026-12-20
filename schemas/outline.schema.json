@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/novel-structure-deconstructor/schemas/outline.schema.json",
-  "title": "Novel Outline Pack v0.1.3",
-  "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map；full-text 输入必须提供 ending、themes、motifs。",
+  "title": "Novel Outline Pack v0.1.4",
+  "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map；full-text 输入必须提供 ending、themes、motifs；generated 输入必须提供 generation、source_map、ending、themes、motifs。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.3"
+      "const": "0.1.4"
     },
     "book": {
       "type": "object",
@@ -54,7 +54,8 @@
             "full-text",
             "partial-text",
             "synopsis",
-            "notes"
+            "notes",
+            "generated"
           ]
         },
         "total_chapters": {
@@ -71,12 +72,12 @@
             "null"
           ],
           "minimum": 0,
-          "description": "正文字数；中文按汉字计，包含生僻字/扩展区字符，不含书名、章节标题、题署作者行、末尾落款日期、来源行、标点与空白。只有能核对正文时才填写；synopsis/notes 输入必须为 null（平台或简介字数写入 limitations）。"
+          "description": "正文字数；中文按汉字计，包含生僻字/扩展区字符，不含书名、章节标题、题署作者行、末尾落款日期、来源行、标点与空白。只有能核对正文时才填写；synopsis/notes/generated 输入必须为 null（平台或简介字数写入 limitations）。"
         }
       }
     },
     "source_map": {
-      "description": "源单元锚点映射。synopsis/notes 输入必须提供，且至少包含一个条目；列出每个 src 段落对应输入中的标题/段落。full-text/partial-text 可选，用于补充章节标题或来源说明。",
+      "description": "源单元锚点映射。synopsis/notes 输入必须提供，且至少包含一个条目；列出每个 src 段落对应输入中的标题/段落。full-text/partial-text 可选，用于补充章节标题或来源说明。generated 输入必须提供，列出计划生成/已展开的章节或部分，label 写章节标题或功能。",
       "type": "array",
       "items": {
         "type": "object",
@@ -96,6 +97,40 @@
           "note": {
             "type": "string"
           }
+        }
+      }
+    },
+    "generation": {
+      "description": "生成模式的输入与决策元数据；source_type=generated 时必填。constraints 是用户显式要求，assumptions 是 AI 默认补全，二者必须区分。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "premise",
+        "constraints",
+        "assumptions"
+      ],
+      "properties": {
+        "premise": {
+          "type": "string",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -903,6 +938,52 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "book": {
+            "properties": {
+              "source_type": {
+                "const": "generated"
+              }
+            },
+            "required": [
+              "source_type"
+            ]
+          }
+        },
+        "required": [
+          "book"
+        ]
+      },
+      "then": {
+        "required": [
+          "generation",
+          "source_map",
+          "ending",
+          "themes",
+          "motifs"
+        ],
+        "properties": {
+          "source_map": {
+            "minItems": 1
+          },
+          "themes": {
+            "minItems": 1
+          },
+          "motifs": {
+            "minItems": 1
+          },
+          "book": {
+            "properties": {
+              "total_words": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -918,7 +999,7 @@
         "medium",
         "low"
       ],
-      "description": "high 仅用于有直接证据且锚点已核对的事实；推断最高 medium；synopsis/notes 输入因无法核对原文，最高 medium。人物判断、规则、主题、母题等解读性字段使用 interpretive_confidence。"
+      "description": "拆解模式：high 仅用于有直接证据且锚点已核对的事实，推断最高 medium，synopsis/notes 因无法核对原文最高 medium。生成模式：confidence 表示设计确定度——high 为用户要求或已敲定，medium 为拟定方案，low 为待定/可选。人物判断、规则、主题、母题等解读性/设计性字段使用 interpretive_confidence。"
     },
     "interpretive_confidence": {
       "enum": [
