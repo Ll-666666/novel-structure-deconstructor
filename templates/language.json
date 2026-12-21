@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "layer": "language",
+  "book": {
+    "slug": "",
+    "title": "",
+    "author": "",
+    "language": "zh-CN",
+    "source_type": "full-text"
+  },
+  "scope": {
+    "unit": "book",
+    "anchors": ["ch01"]
+  },
+  "coverage": {
+    "units_total": 0,
+    "units_read": [],
+    "unread_or_unverified": [],
+    "limitations": []
+  },
+  "summary": "",
+  "dimensions": [
+    {
+      "id": "lang01",
+      "name": "",
+      "observation": "",
+      "evidence": ["ch01"],
+      "apply": "",
+      "avoid": "",
+      "confidence": "medium"
+    }
+  ],
+  "dialogue": {
+    "share": "unknown",
+    "observation": "",
+    "evidence": ["ch01"],
+    "apply": "",
+    "avoid": "",
+    "confidence": "medium"
+  },
+  "lexicon": {
+    "keywords": [],
+    "patterns": [],
+    "avoid": [],
+    "evidence": ["ch01"]
+  },
+  "do_not_copy": [],
+  "open_questions": []
+}

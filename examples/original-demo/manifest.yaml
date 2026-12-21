@@ -1,5 +1,5 @@
 # Novel Pack 清单（原创示例）
-pack_version: "0.3.1"
+pack_version: "0.4.0"
 book:
   slug: "ting-bai"
   title: "停摆"
@@ -10,9 +10,10 @@ source:
   copyright_note: "本示例为项目原创虚构短篇，随仓库以项目许可证发布；不改编自任何现有作品。"
   provided_as: "examples/original-demo/source.md"
 deconstruction:
-  layers_done: ["outline"]
-  layers_planned: ["chapters", "scenes", "language", "texture"]
+  layers_done: ["outline", "language"]
+  layers_planned: ["chapters", "scenes", "texture"]
   schema_versions:
-    outline: "0.3.1"
+    outline: "0.4.0"
+    language: "0.1.0"
   generated_at: "2026-12-19"
-notes: "用于演示大纲层的输入、证据锚点与可迁移规则粒度。"
+notes: "用于演示大纲层与语言构成层；language.json 为按原文提炼的语体示例。"

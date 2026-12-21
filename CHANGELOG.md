@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
+### Added
+
+- 语言构成层：新增 `language.json`、`schemas/language.schema.json`、`templates/language.json`、`scripts/validate_language.py`。
+- `references/language-layer.md`：从已有文本提炼语体（拆解）或给大纲设计语体（生成）的方法；3–8 条可执行维度、证据锚点、apply/avoid、confidence。
+- 示例：`examples/original-demo/language.json`（按原文提取，含引文）与 `examples/generated-demo/language.json`（生成语体设计，无引文）。
+
+### Changed
+
+- `SKILL.md` 增加语言层路由与最短工作流；语言层按需加载，不进入默认大纲流程，保持省 token。
+- `outline.schema.json`/`pack_version` 升到 `0.4.0`；模板与示例版本同步。
+- 路线图：v0.4.0 为语言构成层；人味纹理、生成协议、审计移入后续版本。
+
 ## [0.3.1] - 2026-12-21
 
 ### Changed

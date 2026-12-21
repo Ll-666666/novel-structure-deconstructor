@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.3.1（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式），并支持分层生成协议的第一、二、三层。拆解模式完成 0.1.0–0.1.3 的契约加固；生成模式第一层 `global`（一句话 → 全书大纲），第二层 `volume`（由全局大纲展开一卷 → 卷内章纲），第三层 `chapter`（由卷内章纲展开一章 → 单章场景构成）。语言构成、人味纹理与按包生成正文仍未实现。
+> **当前状态：v0.4.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）与**语言构成层**（`language.json`）。语言层只按需加载；人味纹理与按包生成正文仍未实现。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.3.1）
+## 当前能力（v0.4.0）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -33,6 +33,7 @@
 - 生成模式带 `generation.layer` / `granularity`：长篇先做 `global + volume` 骨架，短篇可 `global + chapter`，为后续分层扩展预留。
 - 第二层 `volume`：由第一层全局大纲展开指定卷/部为卷内章纲（`granularity=chapter`），并记录 `parent` / `scope`。
 - 第三层 `chapter`：由第二层卷内章纲展开指定一章为单章场景构成（`granularity=scene`）。
+- 语言构成层：`language.json` 把语感拆成 3–8 条可执行维度（观察 + 证据锚点 + apply/avoid + confidence）；支持拆解（从原文）与生成（给大纲设计语体）两种来源；带 `scripts/validate_language.py`。
 
 ## 省 token 读取策略（v0.3.1）
 
@@ -57,15 +58,20 @@ git clone https://github.com/<你的用户名>/novel-structure-deconstructor.git
 
 > 用 novel-structure-deconstructor 拆解这本小说的大纲，把产物写到 packs/我的小说/。
 
-当前版本只执行大纲层；完整拆解会随版本逐步补齐。产物默认结构：
+当前版本支持大纲层与语言构成层；完整拆解会随版本逐步补齐。产物默认结构：
 
 ```
 packs/<book-slug>/
   manifest.yaml
   outline.json
+  language.json          # 可选：仅在需要语言构成/语体时生成
 ```
 
 一个使用原创短篇的完整示例见 [`examples/original-demo/`](examples/original-demo/)。
+
+要提炼语体或给大纲设计语言构成，可以在请求里说：
+
+> 用 novel-structure-deconstructor 的语言构成层，根据这本小说（或这份大纲）产出 `language.json`，写到同一个包目录。
 
 ## 校验
 
@@ -73,6 +79,8 @@ packs/<book-slug>/
 
 ```powershell
 python scripts/validate_outline.py --outline packs/<book-slug>/outline.json
+
+python scripts/validate_language.py --language packs/<book-slug>/language.json --source <源文件>
 ```
 
 如能提供章节表或让 `outline.json` 带 `source_map`，脚本还会检查锚点是否存在；没有这两者时，仍会检查 schema、锚点格式与账本一致性。脚本不能替代内容核对（说话场合、时间线、主题/意象是否误读仍需人工/Agent 复核）。
@@ -91,14 +99,18 @@ novel-structure-deconstructor/
 │  ├─ deconstruct-outline.md        # 拆解精简核心（默认读）
 │  ├─ deconstruct-outline-full.md   # 拆解完整版（按需局部查）
 │  ├─ generate-outline.md           # 生成模式（一句话 → 大纲）方法
+│  ├─ language-layer.md             # 语言构成层（按需）
 │  └─ audit-outline.md              # 独立复核清单与提示词
 ├─ schemas/
-│  └─ outline.schema.json           # outline.json 输出契约
+│  ├─ outline.schema.json           # outline.json 输出契约
+│  └─ language.schema.json          # language.json 输出契约
 ├─ templates/
 │  ├─ manifest.yaml                 # Novel Pack 清单模板
-│  └─ outline.json                  # outline.json 空白骨架
+│  ├─ outline.json                  # outline.json 空白骨架
+│  └─ language.json                 # language.json 空白骨架
 ├─ scripts/
-│  └─ validate_outline.py           # 自动校验脚本（schema/锚点/账本一致性）
+│  ├─ validate_outline.py           # outline.json 校验
+│  └─ validate_language.py          # language.json 校验
 └─ examples/
    ├─ original-demo/                # 拆解示例：原文 + 大纲层产物
    ├─ generated-demo/               # 生成第一层示例：一句话设定 + 全书大纲
@@ -119,7 +131,9 @@ novel-structure-deconstructor/
 | v0.2.0 | 第二层：`layer=volume`，由全局大纲展开一卷为卷内章纲；新增 `parent`/`scope`；示例 `generated-demo-volume` |
 | v0.3.0 | 第三层：`layer=chapter`，由卷内章纲展开一章为单章场景构成；示例 `generated-demo-chapter` |
 | v0.3.1 | 省 token：SKILL 精简、默认不读 schema、不启用独立复核；拆解参考拆分精简版与完整版 |
-| v0.4.0 | 语言构成、人味纹理、反 AI 味清单、生成协议与自检清单、语料切分与统计脚本、校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
+| v0.4.0 | 语言构成层：`language.json`（拆解/生成）、`validate_language.py`、示例；按需加载 |
+| v0.5.0 | 人味纹理、反 AI 味清单、按包生成协议与自检清单、文本审计 |
+| v0.6.0 | 语料切分与统计脚本、校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
 | v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
 
 ## 许可协议

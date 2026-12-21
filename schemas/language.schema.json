@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "novel-language-pack.schema.json",
+  "title": "Novel Language Pack v0.1.0",
+  "description": "语言构成层的输出契约（language.json）。记录可执行的语体机制：每条机制有可观察描述、证据锚点、写新文本时怎么用、避免什么；不是形容词堆砌，也不是原文摘抄。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "layer",
+    "book",
+    "scope",
+    "coverage",
+    "summary",
+    "dimensions",
+    "do_not_copy",
+    "open_questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "layer": {
+      "const": "language"
+    },
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "title",
+        "language",
+        "source_type"
+      ],
+      "properties": {
+        "slug": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "author": { "type": ["string", "null"] },
+        "language": { "type": "string", "minLength": 2 },
+        "source_type": {
+          "enum": ["full-text", "partial-text", "synopsis", "notes", "generated"]
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "anchors"],
+      "properties": {
+        "unit": { "enum": ["book", "volume", "chapter", "scene", "sample"] },
+        "anchors": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/anchor" }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["units_total", "units_read", "unread_or_unverified", "limitations"],
+      "properties": {
+        "units_total": { "type": ["integer", "null"], "minimum": 0 },
+        "units_read": { "type": "array", "items": { "$ref": "#/$defs/anchor" } },
+        "unread_or_unverified": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "description": "1–3 句的语体主命题：具体说叙述怎么运作、句子/对白/意象如何配合；避免“文笔细腻/语言优美”这类空词。"
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "observation",
+          "evidence",
+          "apply",
+          "avoid",
+          "confidence"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^lang\\d{2,}$" },
+          "name": { "type": "string", "minLength": 2 },
+          "observation": {
+            "type": "string",
+            "minLength": 8,
+            "description": "在原文中观察到的可核对特征（句长/段落/叙述距离/对话/用词/标点/意象等）。"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/anchor" }
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "可选：一条短原文例证（≤240 字符）。必须逐字可查；不能复制长段。generated 模式通常省略。"
+          },
+          "apply": {
+            "type": "string",
+            "minLength": 8,
+            "description": "写新文本时执行的具体动作。写“怎么做”，不要写“语言要美”。"
+          },
+          "avoid": {
+            "type": "string",
+            "minLength": 4,
+            "description": "执行该机制时的反模式/误用边界。"
+          },
+          "confidence": { "$ref": "#/$defs/interpretive_confidence" }
+        }
+      }
+    },
+    "dialogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["share", "observation", "evidence", "apply", "avoid", "confidence"],
+      "properties": {
+        "share": { "enum": ["none", "low", "medium", "high", "unknown"] },
+        "observation": { "type": "string", "minLength": 8 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/anchor" }
+        },
+        "apply": { "type": "string", "minLength": 8 },
+        "avoid": { "type": "string", "minLength": 4 },
+        "confidence": { "$ref": "#/$defs/interpretive_confidence" }
+      }
+    },
+    "lexicon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keywords", "patterns", "avoid", "evidence"],
+      "properties": {
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "patterns": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "avoid": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/anchor" }
+        }
+      }
+    },
+    "do_not_copy": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 4 },
+      "description": "使用本语体包时不能复制的原文句子、人物、设定、专名等。"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "anchor": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:p\\d{2,}|ch\\d{2,}(?:-s\\d{2,})?|src\\d{2,})$",
+      "description": "稳定锚点：卷 p01、章 ch01、场 ch01-s02、无章节输入 src01。"
+    },
+    "interpretive_confidence": {
+      "enum": ["medium", "low"],
+      "description": "语言/风格判断一律属于解释性判断，最高 medium。"
+    }
+  }
+}
