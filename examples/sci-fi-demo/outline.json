@@ -1,0 +1,324 @@
+{
+  "schema_version": "0.7.1",
+  "book": {
+    "slug": "borrowed-childhood",
+    "title": "借来的童年",
+    "author": "生成示例",
+    "language": "zh-CN",
+    "source_type": "generated",
+    "total_chapters": 6,
+    "total_words": null
+  },
+  "source_map": [
+    { "anchor": "ch01", "label": "无窗教室" },
+    { "anchor": "ch02", "label": "记忆尘" },
+    { "anchor": "ch03", "label": "反向追踪" },
+    { "anchor": "ch04", "label": "供能真相" },
+    { "anchor": "ch05", "label": "小满的索引" },
+    { "anchor": "ch06", "label": "停电之后" }
+  ],
+  "generation": {
+    "premise": "在一座靠记忆供能的城市，记忆维修师周岚发现全城人的童年都被同一家公司改写过，而唯一没被改写的是一个只在别人记忆里存在的男孩。",
+    "constraints": ["科幻悬疑", "第一人称限知", "6 章短篇", "开放式结局"],
+    "assumptions": [
+      "城市叫镜港，记忆能被抽取、封装和改写",
+      "周岚是灯塔记忆公司的维修师",
+      "何主管知道改写计划",
+      "男孩小满不是现实中的人，而是被封存的记忆索引"
+    ],
+    "layer": "global",
+    "granularity": "chapter",
+    "status": "draft"
+  },
+  "premise": {
+    "logline": "周岚在检修客户记忆时发现反复出现的童年教室，追查后撞见公司改写全城童年的秘密；唯一的例外是只在他人记忆里出现的男孩小满。",
+    "dramatic_question": "周岚能否找回被删改的童年，并决定是否让市民知道真相？",
+    "theme": "被改写过的记忆是否仍是自己的；身份是否来自经历的全部。",
+    "counter_theme": "忘掉就能活得更好，真相只会让人痛苦。",
+    "reader_promise": "科幻悬疑：全城人童年缺失的共同秘密，一层层反转指向记忆能源公司，结尾把选择交给女主。"
+  },
+  "structure": {
+    "model": "三幕调查式：ch01–02 发现异常，ch03–04 追查与反转，ch05–06 揭底与选择。",
+    "pov": "第一人称限知，跟随周岚。",
+    "tense": "线性叙述，过去时。",
+    "parts": [
+      {
+        "id": "p01",
+        "label": "异常",
+        "chapters": ["ch01", "ch02"],
+        "function": "建立记忆维修的世界、主线和共同童年缺失。",
+        "summary": "周岚为客户修复童年记忆时，发现同一间无窗教室反复出现；她自己的童年也缺了一段。"
+      },
+      {
+        "id": "p02",
+        "label": "追查",
+        "chapters": ["ch03", "ch04"],
+        "function": "把个人异常扩大为城市级秘密，反转记忆能源的来源。",
+        "summary": "她反向追踪记忆尘的来源，发现公司的记忆能源来自市民童年；何主管阻止她继续查。"
+      },
+      {
+        "id": "p03",
+        "label": "选择",
+        "chapters": ["ch05", "ch06"],
+        "function": "揭示小满的身份与恢复协议，让周岚在真相和供能之间做选择。",
+        "summary": "周岚找到小满的索引与恢复方案，决定先恢复一部分人的记忆，再把整个过程公开。"
+      }
+    ],
+    "turning_points": [
+      {
+        "id": "tp01",
+        "label": "同一间无窗教室",
+        "anchor": "ch01",
+        "what_changes": "周岚从修一段普通记忆，变成发现全城客户都有同一段童年空白。",
+        "why_it_matters": "启动悬疑调查，并让公司改写童年的秘密进入读者视野。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp02",
+        "label": "记忆来源反转",
+        "anchor": "ch04",
+        "what_changes": "周岚发现城市的记忆能源来自市民的童年，公司的“修复”其实是抽取和改写。",
+        "why_it_matters": "把城市规则从背景变成阻力与反转的核心。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp03",
+        "label": "小满的索引",
+        "anchor": "ch05",
+        "what_changes": "周岚发现小满只存在于被删除的童年里，是寻找被改写记忆的索引。",
+        "why_it_matters": "给女主恢复记忆的工具，也让她面对“救谁”的选择。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp04",
+        "label": "停电之后",
+        "anchor": "ch06",
+        "what_changes": "周岚选择先恢复一部分人并公开过程；城市供能短时崩溃，小满的索引留在了她手里。",
+        "why_it_matters": "收束主线，并把全城是否恢复记忆的问题留给读者。",
+        "confidence": "medium"
+      }
+    ]
+  },
+  "arcs": [
+    {
+      "id": "arc01",
+      "kind": "main",
+      "name": "周岚：从修记忆到找回记忆",
+      "function": "承载主线问题与真相选择",
+      "question": "周岚能否找回自己的童年，并决定城市是否知道真相？",
+      "stages": [
+        { "anchor": "ch01", "state": "只把记忆当商品，发现客户的教室异常。" },
+        { "anchor": "ch03", "state": "主动追踪记忆尘的来源，开始怀疑公司。" },
+        { "anchor": "ch05", "state": "找到小满的索引，得知自己的童年也被改写。" },
+        { "anchor": "ch06", "state": "先恢复一部分人，再公开过程。" }
+      ],
+      "resolution": "周岚恢复了一部分人的童年记忆，城市暂时停电，她保留小满的索引，选择继续公开真相。"
+    },
+    {
+      "id": "arc02",
+      "kind": "subplot",
+      "name": "小满：被删除的索引",
+      "function": "作为真相入口与道德重量",
+      "question": "小满是谁，他该被恢复还是被保护？",
+      "stages": [
+        { "anchor": "ch01", "state": "在客户的童年记忆里反复出现。" },
+        { "anchor": "ch05", "state": "被证实是系统里的记忆索引。" },
+        { "anchor": "ch06", "state": "被周岚保留下来，等待下一次选择。" }
+      ],
+      "resolution": "小满的存在被确认，但他没有被立刻恢复或删除。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char01",
+      "name": "周岚",
+      "role": "主角；灯塔记忆公司的记忆维修师",
+      "want": "修好每一段记忆，拿到奖金并升职",
+      "need": "承认自己的童年也被删改，保留自己的选择",
+      "lie_or_flaw": "相信记忆可以完全修复，习惯替客户决定什么该留下",
+      "arc_summary": "从只做技术维修到追查公司真相，最后先恢复一部分人并公开过程。",
+      "key_anchors": ["ch01", "ch03", "ch05", "ch06"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char02",
+      "name": "小满",
+      "role": "只存在于他人童年记忆里的男孩；被删除的记忆索引",
+      "want": "被记起",
+      "need": null,
+      "lie_or_flaw": "说自己不是真的，却比任何人都像真的",
+      "arc_summary": "从异常碎片变成为真相的钥匙，最终被周岚保留。",
+      "key_anchors": ["ch01", "ch03", "ch05"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char03",
+      "name": "何主管",
+      "role": "灯塔记忆公司主管；改写计划的执行者",
+      "want": "维持城市供能与公司秩序",
+      "need": null,
+      "lie_or_flaw": "把抽取记忆说成修复记忆",
+      "arc_summary": "先试图收买周岚，后在停电危机中暴露自己的恐惧。",
+      "key_anchors": ["ch02", "ch04", "ch05"],
+      "confidence": "medium"
+    }
+  ],
+  "themes": [
+    {
+      "id": "theme01",
+      "name": "被改写的童年",
+      "statement": "如果童年被改写，人是否还能确认自己是谁。",
+      "evidence": ["ch01", "ch04", "ch05"],
+      "confidence": "medium"
+    },
+    {
+      "id": "theme02",
+      "name": "记忆与选择",
+      "statement": "知道真相可能带来代价，但别人不能替你决定该记住什么。",
+      "evidence": ["ch05", "ch06"],
+      "confidence": "medium"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "motif01",
+      "name": "无窗教室",
+      "function": "被删改童年的共同标记，每次出现都带出一个新异常。",
+      "evidence": ["ch01", "ch03", "ch05"],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif02",
+      "name": "泛蓝的记忆尘",
+      "function": "记忆能量的可视化，也是女主追踪公司的线索。",
+      "evidence": ["ch02", "ch04", "ch06"],
+      "confidence": "medium"
+    }
+  ],
+  "ending": {
+    "summary": "周岚恢复一部分市民的童年记忆，镜港短暂停电；何主管被停职，公司系统仍无法全部恢复，小满的索引被封存在她的维修店。她把第一批真实记忆存档公开，停电的城市里，越来越多的人说出同一个小满的名字。",
+    "anchors": ["ch06"],
+    "confidence": "medium"
+  },
+  "ledgers": {
+    "setups": [
+      {
+        "id": "setup01",
+        "setup": "全城客户童年记忆里都有同一间无窗教室。",
+        "planted_at": "ch01",
+        "paid_at": "ch05",
+        "status": "paid",
+        "note": "ch05 揭示它是被统一改写留下的索引画面。"
+      },
+      {
+        "id": "setup02",
+        "setup": "周岚也缺少一段童年记忆。",
+        "planted_at": "ch02",
+        "paid_at": "ch05",
+        "status": "paid",
+        "note": "她也是被改写的市民之一。"
+      },
+      {
+        "id": "setup03",
+        "setup": "城市记忆能源的来源是什么。",
+        "planted_at": "ch02",
+        "paid_at": "ch04",
+        "status": "paid",
+        "note": "公司抽取、改写市民的童年情绪供能。"
+      }
+    ],
+    "information": [
+      {
+        "id": "info01",
+        "fact": "镜港许多市民的童年记忆里都有同一间无窗教室。",
+        "known_by": ["char01", "char03"],
+        "reader_learns_at": "ch01",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch01" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char02", "at": "unknown" }
+        ],
+        "note": "周岚从客户的记忆修复中发现。"
+      },
+      {
+        "id": "info02",
+        "fact": "镜港的记忆能源来自被抽取和改写的市民童年。",
+        "known_by": ["char01", "char03"],
+        "reader_learns_at": "ch04",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch04" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char02", "at": "unknown" }
+        ],
+        "note": "周岚追踪记忆尘后确认。"
+      },
+      {
+        "id": "info03",
+        "fact": "小满是系统里被删除的童年记忆索引。",
+        "known_by": ["char01", "char03"],
+        "reader_learns_at": "ch05",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch05" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char02", "at": "unknown" }
+        ],
+        "note": "周岚在小满留下的教室画面中找到索引。"
+      }
+    ]
+  },
+  "rhythm": {
+    "unit_type": "chapter",
+    "chapters": [
+      { "anchor": "ch01", "tension": 3, "dominant_emotion": "好奇与不安", "note": "发现客户共享同一段童年。" },
+      { "anchor": "ch03", "tension": 4, "dominant_emotion": "怀疑与追逐", "note": "追踪记忆尘，公司开始阻拦。" },
+      { "anchor": "ch04", "tension": 5, "dominant_emotion": "震惊与愤怒", "note": "记忆能源真相揭示。" },
+      { "anchor": "ch06", "tension": 4, "dominant_emotion": "释然与余震", "note": "局部恢复记忆，城市停电。" }
+    ],
+    "patterns": [
+      {
+        "pattern": "每章用一件记忆物证推进调查，同时让主角付出一小段记忆代价。",
+        "evidence": ["ch01", "ch03", "ch05"],
+        "confidence": "medium"
+      },
+      {
+        "pattern": "揭示一层规则时同步揭示一层公司伦理问题，让悬疑与主题同进。",
+        "evidence": ["ch04", "ch05"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "coverage": {
+    "units_total": 6,
+    "units_read": ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"],
+    "unread_or_unverified": [],
+    "limitations": [
+      "生成模式第一层：只有 6 章全局大纲，尚未展开逐章场景与正文。"
+    ]
+  },
+  "transferable_rules": [
+    {
+      "id": "rule01",
+      "layer": "outline",
+      "rule": "让主角的职业（记忆维修）天然成为追查真相的工具，而不是外加技能。",
+      "apply": "从维修台、客户记忆、技术流程这些日常工作面发现异常，让调查与职业绑定。",
+      "avoid": "不要让主角突然变成全能侦探，或用巧合送来关键线索。",
+      "evidence": ["ch01", "ch03"],
+      "confidence": "medium",
+      "scope": "带调查线的类型小说，尤其是职业设定与世界规则同构时。"
+    },
+    {
+      "id": "rule02",
+      "layer": "outline",
+      "rule": "把城市供能的宏大规则，落到主角自己的童年缺失上，让小选择与城市命运同构。",
+      "apply": "先让主角解决客户的问题，再发现她也是同一规则的受害者，最后让她的选择决定规则是否被公开。",
+      "avoid": "不要让主角只做旁观者，也不要让宏大规则与她的个人创伤无关。",
+      "evidence": ["ch02", "ch04", "ch06"],
+      "confidence": "medium",
+      "scope": "悬疑/科幻中“个人秘密=世界规则”的结构。"
+    }
+  ],
+  "open_questions": [
+    "小满的索引被保留后会不会重新长成一个真正的孩子？本示例留白。",
+    "镜港之外的城市是否也使用同一套记忆能源？本示例未交代。"
+  ]
+}

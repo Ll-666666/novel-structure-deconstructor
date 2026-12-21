@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-21
+
+### Added
+
+- 多类型示例：`examples/sci-fi-demo/`（科幻悬疑）与 `examples/romance-demo/`（都市情感），均含 `prompt.md`、`manifest.yaml`、`outline.json` 并通过 validator。
+- `references/blind-test.md`：双盲对比协议、5 维评分表（结构、因果、人物、约束、原创性）与记录模板。
+
+### Changed
+
+- `scripts/check_examples.py` 纳入两个新类型示例（现在共 12 项检查）。
+- `SKILL.md`、README、CHANGELOG 与版本号升至 `0.7.1`；README 路线图明确“实际盲测跑分待做”。
+- `outline.schema.json` / `pack_version` 升至 `0.7.1`；模板与示例版本同步。
+
 ## [0.7.0] - 2026-12-21
 
 ### Added

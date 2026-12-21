@@ -1,0 +1,18 @@
+# Novel Pack 清单（科幻示例）
+pack_version: "0.7.1"
+book:
+  slug: "borrowed-childhood"
+  title: "借来的童年"
+  author: "生成示例"
+  language: "zh-CN"
+source:
+  type: "generated"
+  copyright_note: "本包为 AI 根据用户一句话设定生成的大纲，不含现有作品原文。"
+  provided_as: "examples/sci-fi-demo/prompt.md"
+deconstruction:
+  layers_done: ["outline"]
+  layers_planned: ["language", "texture", "chapters", "scenes"]
+  schema_versions:
+    outline: "0.7.1"
+  generated_at: "2026-12-21"
+notes: "类型示例：科幻悬疑；生成模式第一层 global + chapter 粒度；未展开语言/纹理/正文。"

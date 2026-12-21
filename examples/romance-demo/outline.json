@@ -1,0 +1,335 @@
+{
+  "schema_version": "0.7.1",
+  "book": {
+    "slug": "ninetyninth-letter",
+    "title": "第九十九封",
+    "author": "生成示例",
+    "language": "zh-CN",
+    "source_type": "generated",
+    "total_chapters": 6,
+    "total_words": null
+  },
+  "source_map": [
+    { "anchor": "ch01", "label": "第九十九封" },
+    { "anchor": "ch02", "label": "邮戳" },
+    { "anchor": "ch03", "label": "重逢" },
+    { "anchor": "ch04", "label": "被退回的信" },
+    { "anchor": "ch05", "label": "回信" },
+    { "anchor": "ch06", "label": "投递" }
+  ],
+  "generation": {
+    "premise": "替人写分手信的程晚接到匿名委托：要她写第九十九封信，收信人却是十年前不告而别的恋人顾屿。",
+    "constraints": ["都市情感 / 治愈", "第一人称限知", "6 章短篇", "温暖结局", "不写绝症、不失忆"],
+    "assumptions": [
+      "程晚经营一间叫“最后一句”的代笔小店",
+      "顾屿是程晚十年前不告而别的恋人，如今经营一家旧书店",
+      "匿名委托人是顾屿的妹妹顾念",
+      "当年顾屿搬走后寄出的信都退回了旧地址，程晚并未收到"
+    ],
+    "layer": "global",
+    "granularity": "chapter",
+    "status": "draft"
+  },
+  "premise": {
+    "logline": "以代写分手信为生的程晚接到匿名委托，要写第九十九封给顾屿；她发现委托来自顾屿的妹妹，而十年前那些被退回的信一直说明顾屿并没有真正离开。",
+    "dramatic_question": "程晚能否写完这封告别信，并重新相信那次离开不是抛弃？",
+    "theme": "告别不是删掉过去，而是承认自己曾经认真爱过，然后重新开始。",
+    "counter_theme": "旧人旧事不要再碰，往前走才安全。",
+    "reader_promise": "都市治愈：一封封退回的信拆开十年前的误会，不靠绝症或失忆；两个人都保留尊严，慢慢重新靠近。"
+  },
+  "structure": {
+    "model": "章回式六章：ch01–02 接单与旧信，ch03–04 重逢与真相，ch05–06 回信与投递。",
+    "pov": "第一人称限知，跟随程晚。",
+    "tense": "线性叙述，过去时；十年前的片段以信件回述。",
+    "parts": [
+      {
+        "id": "p01",
+        "label": "接单与旧信",
+        "chapters": ["ch01", "ch02"],
+        "function": "让程晚接下第99封信，并引出十年前的邮戳和未寄出的信。",
+        "summary": "程晚收到匿名订单，收信人竟是顾屿；她在旧盒子里发现一张十年前的邮戳，开始回想他离开的那天。"
+      },
+      {
+        "id": "p02",
+        "label": "重逢与真相",
+        "chapters": ["ch03", "ch04"],
+        "function": "让两个人重新见面，并解开当年不告而别的真正原因。",
+        "summary": "程晚在顾屿的旧书店和他重逢，发现匿名委托人是他的妹妹顾念；他们一起读那九十八封被退回的信。"
+      },
+      {
+        "id": "p03",
+        "label": "回信与投递",
+        "chapters": ["ch05", "ch06"],
+        "function": "让程晚用自己的方式写第99封信，并以一起投递完成新的开始。",
+        "summary": "程晚不再替客户写告别，而是写了自己的回信；她与顾屿一起把信投进旧邮筒，约定慢慢来。"
+      }
+    ],
+    "turning_points": [
+      {
+        "id": "tp01",
+        "label": "第九十九封",
+        "anchor": "ch01",
+        "what_changes": "程晚从替客户写分手信，变成必须面对自己的旧恋人。",
+        "why_it_matters": "启动主线，把职业设定与旧情直接相连。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp02",
+        "label": "旧书店重逢",
+        "anchor": "ch03",
+        "what_changes": "程晚与顾屿在旧书店重逢，以为对方早已放下的人不得不面对彼此。",
+        "why_it_matters": "把信件回忆推进为面对面的关系变化。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp03",
+        "label": "被退回的信",
+        "anchor": "ch04",
+        "what_changes": "程晚得知顾屿这十年一直保存着寄给她的信，而信都退回了旧址。",
+        "why_it_matters": "“不告而别”从抛弃变成未被收到的告别，误会得到解释。",
+        "confidence": "medium"
+      },
+      {
+        "id": "tp04",
+        "label": "一起投递",
+        "anchor": "ch06",
+        "what_changes": "程晚与顾屿不立刻复合，而是一起把第99封信投进旧邮筒，约定重新认识。",
+        "why_it_matters": "以共同行动收束，把治愈落在缓慢的重建而不是立刻圆满。",
+        "confidence": "medium"
+      }
+    ]
+  },
+  "arcs": [
+    {
+      "id": "arc01",
+      "kind": "main",
+      "name": "程晚与顾屿：从误会到重新靠近",
+      "function": "承载主线爱情与信任问题",
+      "question": "他们能否在十年后把当年的离开说清，并决定是否重新开始？",
+      "stages": [
+        { "anchor": "ch01", "state": "程晚接到写给顾屿的第99封信，拒绝相信这是巧合。" },
+        { "anchor": "ch03", "state": "两人重逢，表面客气，旧伤浮现。" },
+        { "anchor": "ch04", "state": "被退回的信解开十年前的误会。" },
+        { "anchor": "ch06", "state": "一起投递第99封信，约定慢慢重新认识。" }
+      ],
+      "resolution": "两人没有立刻复合，而是一起完成了这封信，并约定从一顿饭、一次散步重新开始。"
+    },
+    {
+      "id": "arc02",
+      "kind": "subplot",
+      "name": "顾念：替哥哥寄出的出口",
+      "function": "让匿名委托成立，也让顾屿的沉默被看见",
+      "question": "顾念为什么要匿名替哥哥下这单？",
+      "stages": [
+        { "anchor": "ch01", "state": "以匿名客户身份下第99封信的订单。" },
+        { "anchor": "ch04", "state": "承认自己是顾屿的妹妹，希望哥哥得到一次真正的告别。" },
+        { "anchor": "ch06", "state": "把旧书店交给哥哥和程晚，自己悄悄离开。" }
+      ],
+      "resolution": "顾念的身份被程晚接受，她不再替哥哥做决定，把空间留给两个人。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char01",
+      "name": "程晚",
+      "role": "主角；代笔小店“最后一句”的店主",
+      "want": "写完第九十九封委托，拿到尾款，把过去彻底合上",
+      "need": "承认自己仍在意，并允许自己重新被爱",
+      "lie_or_flaw": "相信被抛弃一次就永远不会被选择，习惯替客户写好最体面的结束",
+      "arc_summary": "从替别人写告别到写自己的回信，最后选择慢慢重新开始。",
+      "key_anchors": ["ch01", "ch02", "ch04", "ch06"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char02",
+      "name": "顾屿",
+      "role": "程晚十年前不告而别的恋人；旧书店店主",
+      "want": "把当年没寄到的话交给程晚，哪怕只是道歉",
+      "need": "停止替所有人做决定，接受关系需要共同选择",
+      "lie_or_flaw": "以为保存所有信就能证明自己从未离开，习惯沉默承担",
+      "arc_summary": "从只敢让妹妹匿名下单，到亲自读完信并邀请程晚慢慢来。",
+      "key_anchors": ["ch03", "ch04", "ch05", "ch06"],
+      "confidence": "medium"
+    },
+    {
+      "id": "char03",
+      "name": "顾念",
+      "role": "顾屿的妹妹；匿名委托人",
+      "want": "帮哥哥结束十年的等待，让信真正送到",
+      "need": null,
+      "lie_or_flaw": "以为自己只在下单，不会介入别人的关系",
+      "arc_summary": "从匿名委托到承认身份，最后把选择还给哥哥和程晚。",
+      "key_anchors": ["ch01", "ch04", "ch06"],
+      "confidence": "medium"
+    }
+  ],
+  "themes": [
+    {
+      "id": "theme01",
+      "name": "告别是为了重新开始",
+      "statement": "真正的告别不是删掉过去，而是承认它发生过，再决定怎么继续。",
+      "evidence": ["ch01", "ch05", "ch06"],
+      "confidence": "medium"
+    },
+    {
+      "id": "theme02",
+      "name": "未被听见的解释",
+      "statement": "没有收到的信和没有问出口的话，会让两个人都把离开理解成抛弃。",
+      "evidence": ["ch02", "ch04"],
+      "confidence": "medium"
+    }
+  ],
+  "motifs": [
+    {
+      "id": "motif01",
+      "name": "第九十九封信",
+      "function": "从替客户写的告别变成程晚自己的回信，是关系转折的标记。",
+      "evidence": ["ch01", "ch05", "ch06"],
+      "confidence": "medium"
+    },
+    {
+      "id": "motif02",
+      "name": "旧邮戳",
+      "function": "提示被退回的信和停住的时间；最后变成两个人共同投递的动作。",
+      "evidence": ["ch02", "ch04", "ch06"],
+      "confidence": "medium"
+    }
+  ],
+  "ending": {
+    "summary": "程晚用自己的名字写完第九十九封回信，和顾屿一起把信投进街角的旧邮筒。他们没有立刻复合，只约好下周吃一顿饭、再慢慢散步。顾念把旧书店的门钥匙留在桌上，笑着离开；故事停在一个还没寄到、但已经出发的明天。",
+    "anchors": ["ch06"],
+    "confidence": "medium"
+  },
+  "ledgers": {
+    "setups": [
+      {
+        "id": "setup01",
+        "setup": "匿名客户为什么指定写给顾屿的第九十九封信。",
+        "planted_at": "ch01",
+        "paid_at": "ch04",
+        "status": "paid",
+        "note": "顾念数过哥哥保存的九十八封旧信，想用第九十九封替他结束等待。"
+      },
+      {
+        "id": "setup02",
+        "setup": "顾屿十年前不告而别的原因。",
+        "planted_at": "ch02",
+        "paid_at": "ch04",
+        "status": "paid",
+        "note": "他随家搬迁，之后寄出的信都退回旧址，并非主动断联。"
+      },
+      {
+        "id": "setup03",
+        "setup": "旧邮戳为什么会出现在程晚的旧盒里。",
+        "planted_at": "ch02",
+        "paid_at": "ch04",
+        "status": "paid",
+        "note": "当年退回的信和邮戳被顾屿保存，顾念把它们带来。"
+      }
+    ],
+    "information": [
+      {
+        "id": "info01",
+        "fact": "程晚接到匿名订单，要写第九十九封给顾屿的分手信。",
+        "known_by": ["char01", "char03"],
+        "reader_learns_at": "ch01",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch01" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char02", "at": "unknown" }
+        ],
+        "note": "程晚在店里收到委托。"
+      },
+      {
+        "id": "info02",
+        "fact": "匿名委托人顾念是顾屿的妹妹。",
+        "known_by": ["char01", "char03"],
+        "reader_learns_at": "ch04",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch04" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char02", "at": "unknown" }
+        ],
+        "note": "顾念在第4章承认自己的身份。"
+      },
+      {
+        "id": "info03",
+        "fact": "顾屿保存着九十八封写给程晚却退回旧地址的信。",
+        "known_by": ["char01", "char02", "char03"],
+        "reader_learns_at": "ch04",
+        "characters_learn_at": [
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "prior" },
+          { "character": "char01", "at": "ch04" }
+        ],
+        "note": "这是“不告而别”误会的核心物证。"
+      },
+      {
+        "id": "info04",
+        "fact": "程晚十年来从未收到顾屿寄出的信。",
+        "known_by": ["char01", "char02", "char03"],
+        "reader_learns_at": "ch04",
+        "characters_learn_at": [
+          { "character": "char01", "at": "ch04" },
+          { "character": "char02", "at": "prior" },
+          { "character": "char03", "at": "prior" }
+        ],
+        "note": "与 info03 配套：她并非不想回信，而是没有收到。"
+      }
+    ]
+  },
+  "rhythm": {
+    "unit_type": "chapter",
+    "chapters": [
+      { "anchor": "ch01", "tension": 3, "dominant_emotion": "惊讶与抗拒", "note": "第99封信出现，程晚接下订单。" },
+      { "anchor": "ch03", "tension": 4, "dominant_emotion": "尴尬与心跳", "note": "旧书店重逢，两人都不知从哪里说起。" },
+      { "anchor": "ch04", "tension": 5, "dominant_emotion": "心酸与释然", "note": "退回的信拆开十年误会。" },
+      { "anchor": "ch06", "tension": 3, "dominant_emotion": "温暖与期待", "note": "一起投递第99封信，慢下来重新认识。" }
+    ],
+    "patterns": [
+      {
+        "pattern": "用一封委托信推进一章：读信、写信、投信都成为关系变化的具体动作。",
+        "evidence": ["ch01", "ch04", "ch06"],
+        "confidence": "medium"
+      },
+      {
+        "pattern": "每揭开一层旧误会，就让两个人重新做一次小选择，而不是立刻复合。",
+        "evidence": ["ch03", "ch04", "ch06"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "coverage": {
+    "units_total": 6,
+    "units_read": ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06"],
+    "unread_or_unverified": [],
+    "limitations": [
+      "生成模式第一层：只有 6 章全局大纲，尚未展开逐章场景与正文。"
+    ]
+  },
+  "transferable_rules": [
+    {
+      "id": "rule01",
+      "layer": "outline",
+      "rule": "把职业设定（代写分手信）直接变成面对旧情的入口，而不是给主角一个无关的工作。",
+      "apply": "让主角通过工作接到与自己过去直接相关的委托，用职业动作完成情感动作。",
+      "avoid": "不要让职业只负责提供巧合，也不能让主角靠偷看隐私解决矛盾。",
+      "evidence": ["ch01", "ch05"],
+      "confidence": "medium",
+      "scope": "都市情感/治愈类型，尤其适合“替人写/替人说”的职业。"
+    },
+    {
+      "id": "rule02",
+      "layer": "outline",
+      "rule": "治愈结局不必是立刻复合：用共同完成一个具体动作来承诺重新开始。",
+      "apply": "让两人一起投递一封信、吃一顿饭或走一段路，把小动作作为关系的新起点。",
+      "avoid": "不要靠一方下跪/告白或绝症失忆解决积怨，也不要让误会一句话就消失。",
+      "evidence": ["ch05", "ch06"],
+      "confidence": "medium",
+      "scope": "温暖结局的都市情感短篇。"
+    }
+  ],
+  "open_questions": [
+    "他们之后会不会复合？本示例停在“慢慢来”的温暖开放处，不把复合写成保证。"
+  ]
+}

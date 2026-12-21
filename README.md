@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.7.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）、**按包生成正文/文本审计协议**，以及语料切分/统计脚本、示例校验套件与 GitHub Actions CI。多类型示例与盲测对比尚未完成。
+> **当前状态：v0.7.1（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）、**按包生成正文/文本审计协议**，以及语料切分/统计脚本、示例校验套件、GitHub Actions CI、多类型示例与盲测协议。实际盲测跑分尚未完成。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.7.0）
+## 当前能力（v0.7.1）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -41,6 +41,8 @@
 - 示例：`examples/generated-demo-text/`（用现有包写成的第一章草稿、生成简报与自查报告）。
 - 语料工具：`scripts/split_corpus.py` 按 Markdown 标题切章并生成 `chapters.json` / `corpus_stats.json`；`scripts/text_stats.py` 统计汉字数、段落、对白比例与句长分布。
 - 示例校验套件：`scripts/check_examples.py` 一次校验全部 outline/language/texture 示例并做工具 smoke test；`.github/workflows/validate.yml` 在 push/PR 时运行。
+- 多类型示例：`examples/sci-fi-demo/`（科幻悬疑）与 `examples/romance-demo/`（都市情感），另有原示例（拆解短篇、悬疑微奇幻及三层生成）；全部经 validator。
+- 盲测协议：`references/blind-test.md` 给出双盲、评分表（结构/因果/人物/约束/原创性）和记录模板；实际跑分尚未完成。
 
 ## 省 token 读取策略（v0.3.1）
 
@@ -131,6 +133,7 @@ novel-structure-deconstructor/
 │  ├─ anti-ai-flavor.md             # 反 AI 味检查与改写清单
 │  ├─ generate-text.md              # 按包生成正文协议（按需）
 │  ├─ audit-text.md                 # 正文审计协议（按需）
+│  ├─ blind-test.md                 # 盲测协议与评分表（维护者用）
 │  └─ audit-outline.md              # 独立复核清单与提示词
 ├─ schemas/
 │  ├─ outline.schema.json           # outline.json 输出契约
@@ -154,7 +157,9 @@ novel-structure-deconstructor/
    ├─ generated-demo/               # 生成第一层示例：一句话设定 + 全书大纲
    ├─ generated-demo-volume/        # 生成第二层示例：由第一卷展开为卷内章纲
    ├─ generated-demo-chapter/       # 生成第三层示例：由第一章展开为单章场景
-   └─ generated-demo-text/          # 按包生成示例：第一章草稿 + 简报 + 审计报告
+   ├─ generated-demo-text/          # 按包生成示例：第一章草稿 + 简报 + 审计报告
+   ├─ sci-fi-demo/                  # 多类型示例：科幻悬疑
+   └─ romance-demo/                 # 多类型示例：都市情感
 ```
 
 ## 路线图
@@ -174,7 +179,7 @@ novel-structure-deconstructor/
 | v0.5.0 | 人味纹理层：`texture.json`（拆解/生成）、`validate_texture.py`、反 AI 味清单 |
 | v0.6.0 | 按包生成正文协议 + 反 AI 味自查 + 独立文本审计方法；示例 `generated-demo-text` |
 | v0.7.0 | 语料切分与统计脚本、示例校验套件、校验脚本增强、GitHub Actions |
-| v0.7.1 | 多类型示例与盲测对比 |
+| v0.7.1 | 多类型示例（科幻、都市情感）+ 盲测协议/评分表；实际盲测跑分待做 |
 | v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
 
 ## 许可协议

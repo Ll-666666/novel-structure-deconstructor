@@ -30,10 +30,10 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 - **人味纹理层（按需）**：已有大纲（或原文），用户要“人味/生活细节/去 AI 味”时 → 读 `references/texture-layer.md`，输出 `texture.json`；草稿或生成后用 `references/anti-ai-flavor.md` 自查。
 - **按包生成 / 文本审计（按需）**：用户要求写正文或审正文时 → 读 `references/generate-text.md`（生成）或 `references/audit-text.md`（审计）；需要 chapter 层大纲与 language/texture 包。
 
-## 当前版本 v0.7.0
+## 当前版本 v0.7.1
 
-已实现：拆解全书大纲 + 生成模式三层 + 语言构成层（`language.json`）+ 人味纹理层（`texture.json`、反 AI 味清单）+ 按包生成正文协议 + 文本审计方法 + 语料切分/统计脚本 + 示例校验套件与 CI。`generation` 含 `premise/constraints/assumptions/layer/granularity/parent/scope`。
-未实现：独立的自动续写 CLI、多类型示例与盲测对比；不要声称有这些。
+已实现：拆解全书大纲 + 生成模式三层 + 语言构成层（`language.json`）+ 人味纹理层（`texture.json`、反 AI 味清单）+ 按包生成正文协议 + 文本审计方法 + 语料切分/统计脚本 + 示例校验套件与 CI + 多类型示例（科幻、都市情感）+ 盲测协议/评分表。`generation` 含 `premise/constraints/assumptions/layer/granularity/parent/scope`。
+未实现：独立的自动续写 CLI；实际盲测对比尚未跑出结论——不要声称已有盲测胜率。
 
 ## 拆解工作流（最短版）
 
@@ -98,6 +98,7 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 | `references/anti-ai-flavor.md` | 写草稿/审校时查反 AI 味（按需） |
 | `references/generate-text.md` | 用户要求按包写正文时 |
 | `references/audit-text.md` | 用户要求正文审计时 |
+| `references/blind-test.md` | 仅做盲测/评测方案时（维护者用） |
 | `references/audit-outline.md` | 仅做独立复核时 |
 | `templates/outline.json`、`templates/manifest.yaml` | 写产物时（小模板） |
 | `templates/language.json` | 写 `language.json` 时 |

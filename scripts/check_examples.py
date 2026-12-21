@@ -21,7 +21,14 @@ def run(label, args, expect_zero=True):
 
 def main():
     results = []
-    for name in ("original-demo", "generated-demo", "generated-demo-volume", "generated-demo-chapter"):
+    for name in (
+        "original-demo",
+        "generated-demo",
+        "generated-demo-volume",
+        "generated-demo-chapter",
+        "sci-fi-demo",
+        "romance-demo",
+    ):
         results.append(run("outline: " + name, [PY, "scripts/validate_outline.py", "--outline", f"examples/{name}/outline.json"]))
     for layer in ("language", "texture"):
         for name in ("original-demo", "generated-demo"):

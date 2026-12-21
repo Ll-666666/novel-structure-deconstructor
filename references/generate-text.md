@@ -1,4 +1,4 @@
-# 按包生成正文（generate-text · v0.7.0）
+# 按包生成正文（generate-text · v0.7.1）
 
 按包生成：把 Novel Pack（`outline.json` + `language.json` + `texture.json`）当约束写正文。它不凭空发明情节，不复制原文，也不把清单原样塞进正文。**只在用户明确要求写正文时加载本文件**；默认大纲/语言/纹理流程不用读。
 
