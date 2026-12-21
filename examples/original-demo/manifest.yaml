@@ -1,5 +1,5 @@
 # Novel Pack 清单（原创示例）
-pack_version: "0.5.0"
+pack_version: "0.6.0"
 book:
   slug: "ting-bai"
   title: "停摆"
@@ -11,9 +11,9 @@ source:
   provided_as: "examples/original-demo/source.md"
 deconstruction:
   layers_done: ["outline", "language", "texture"]
-  layers_planned: ["chapters", "scenes", "generation", "audit"]
+  layers_planned: ["chapters", "scenes"]
   schema_versions:
-    outline: "0.5.0"
+    outline: "0.6.0"
     language: "0.1.0"
     texture: "0.1.0"
   generated_at: "2026-12-19"

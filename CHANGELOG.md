@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
+### Added
+
+- 按包生成正文协议：`references/generate-text.md`，用 chapter 层 `outline.json` + `language.json` + `texture.json` 生成正文，产出 `drafts/*.md` 与 `generation-brief.md`。
+- 正文审计协议：`references/audit-text.md`，独立审查场景目标、POV/知识边界、约束、语言/人味执行度、反 AI 味；按高/中/低输出 `audit-report.md`。
+- 示例：`examples/generated-demo-text/`（`ch01.md` 669 汉字、`generation-brief.md`、`audit-report.md`、README）。
+
+### Changed
+
+- `SKILL.md` 增加 `generate-text` / `audit-text` 按需路由；默认仍不自动生成正文、不启动文本审计。
+- `outline.schema.json` / `pack_version` 升至 `0.6.0`；模板与示例版本同步。
+- 路线图：v0.6.0 为按包生成与文本审计；语料统计、CI、盲测移入 v0.7.0。
+
 ## [0.5.0] - 2026-12-21
 
 ### Added

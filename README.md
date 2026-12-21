@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.5.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）与**人味纹理层**（`texture.json` + 反 AI 味清单）。语言层与纹理层只按需加载；按包生成正文与独立文本审计仍未实现。
+> **当前状态：v0.6.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）与**按包生成正文/文本审计协议**。这些层都按需加载；独立自动续写 CLI、语料统计与 CI 尚未实现。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.5.0）
+## 当前能力（v0.6.0）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -36,6 +36,9 @@
 - 语言构成层：`language.json` 把语感拆成 3–8 条可执行维度（观察 + 证据锚点 + apply/avoid + confidence）；支持拆解（从原文）与生成（给大纲设计语体）两种来源；带 `scripts/validate_language.py`。
 - 人味纹理层：`texture.json` 把“人味”拆成 3–8 条生活细节/无用动作/口气毛边/小自欺等可执行机制；支持拆解与生成；带 `scripts/validate_texture.py`。
 - 反 AI 味清单：`references/anti-ai-flavor.md`，写草稿或审校时按需读，提供 16 条具体自查与改写方向。
+- 按包生成协议：`references/generate-text.md`，用 chapter 层 `outline.json` + `language.json` + `texture.json` 写正文，输出 `drafts/ch01.md` 与 `generation-brief.md`。
+- 文本审计：`references/audit-text.md`，独立检查场景目标、POV/知识边界、约束、语言/人味执行度与反 AI 味，按高/中/低输出 `audit-report.md`。
+- 示例：`examples/generated-demo-text/`（用现有包写成的第一章草稿、生成简报与自查报告）。
 
 ## 省 token 读取策略（v0.3.1）
 
@@ -60,7 +63,7 @@ git clone https://github.com/<你的用户名>/novel-structure-deconstructor.git
 
 > 用 novel-structure-deconstructor 拆解这本小说的大纲，把产物写到 packs/我的小说/。
 
-当前版本支持大纲层与语言构成层；完整拆解会随版本逐步补齐。产物默认结构：
+当前版本支持大纲层、语言构成层、人味纹理层与按包生成/文本审计协议；完整拆解会随版本逐步补齐。产物默认结构：
 
 ```
 packs/<book-slug>/
@@ -79,6 +82,12 @@ packs/<book-slug>/
 要提炼或设计“人味”/去 AI 味，可以在请求里说：
 
 > 用 novel-structure-deconstructor 的人味纹理层，产出 `texture.json`；再用反 AI 味清单检查这段草稿。
+
+要按包写正文或审计正文，可以这样说：
+
+> 用 novel-structure-deconstructor 的按包生成协议，根据这个 pack 的 chapter 层 outline、language 与 texture 写第一章，输出 `drafts/ch01.md` 和 `generation-brief.md`。
+
+> 用 novel-structure-deconstructor 的文本审计协议，独立审查这份正文并写 `audit-report.md`。
 
 ## 校验
 
@@ -111,6 +120,8 @@ novel-structure-deconstructor/
 │  ├─ language-layer.md             # 语言构成层（按需）
 │  ├─ texture-layer.md              # 人味纹理层（按需）
 │  ├─ anti-ai-flavor.md             # 反 AI 味检查与改写清单
+│  ├─ generate-text.md              # 按包生成正文协议（按需）
+│  ├─ audit-text.md                 # 正文审计协议（按需）
 │  └─ audit-outline.md              # 独立复核清单与提示词
 ├─ schemas/
 │  ├─ outline.schema.json           # outline.json 输出契约
@@ -129,7 +140,8 @@ novel-structure-deconstructor/
    ├─ original-demo/                # 拆解示例：原文 + 大纲层产物
    ├─ generated-demo/               # 生成第一层示例：一句话设定 + 全书大纲
    ├─ generated-demo-volume/        # 生成第二层示例：由第一卷展开为卷内章纲
-   └─ generated-demo-chapter/       # 生成第三层示例：由第一章展开为单章场景
+   ├─ generated-demo-chapter/       # 生成第三层示例：由第一章展开为单章场景
+   └─ generated-demo-text/          # 按包生成示例：第一章草稿 + 简报 + 审计报告
 ```
 
 ## 路线图
@@ -147,7 +159,7 @@ novel-structure-deconstructor/
 | v0.3.1 | 省 token：SKILL 精简、默认不读 schema、不启用独立复核；拆解参考拆分精简版与完整版 |
 | v0.4.0 | 语言构成层：`language.json`（拆解/生成）、`validate_language.py`、示例；按需加载 |
 | v0.5.0 | 人味纹理层：`texture.json`（拆解/生成）、`validate_texture.py`、反 AI 味清单 |
-| v0.6.0 | 按包生成协议、自检清单、独立文本审计 |
+| v0.6.0 | 按包生成正文协议 + 反 AI 味自查 + 独立文本审计方法；示例 `generated-demo-text` |
 | v0.7.0 | 语料切分与统计脚本、校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
 | v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
 

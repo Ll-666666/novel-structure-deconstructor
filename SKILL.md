@@ -1,6 +1,6 @@
 ---
 name: novel-structure-deconstructor
-description: 拆解小说结构、提炼写法、语体与人味纹理，或根据一句话设定生成 Novel Pack 大纲（全书/卷/章）。用于分析小说、把小说转成写作约束、提炼语言构成/语体、根据点子生成大纲。
+description: 拆解小说结构、提炼写法、语体与人味纹理，或根据一句话设定生成 Novel Pack 大纲（全书/卷/章），并按包生成/审计正文。用于分析小说、把小说转成写作约束、提炼语言构成/语体、生成大纲、按包写正文与文本审计。
 ---
 
 # Novel Structure Deconstructor
@@ -14,6 +14,7 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 - 生成读 `references/generate-outline.md`。
 - 只有用户要求“语言构成/语体/文风”或要按包写正文时，才读 `references/language-layer.md`；不要默认加载。
 - 只有用户要求“人味/人物毛边/不AI味”或要按包写正文时，才读 `references/texture-layer.md` 与 `references/anti-ai-flavor.md`；不要默认加载。
+- 只有用户明确要求写正文或审计正文时，才读 `references/generate-text.md`、`references/audit-text.md`；默认不生成正文、不启动文本审计。
 - **独立复核默认关闭**：先自检并运行 validator；只有用户要求、长篇或高风险事实密集时才读 `references/audit-outline.md` 并另起审查者。
 - `schemas/outline.schema.json` 只在 validator 报错或字段约束不确定时局部查，不要整份读。
 - 不要复述整份 JSON。
@@ -27,11 +28,12 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
   - 第三层 `chapter`：卷内章纲 → 指定一章 → 单章场景（`granularity=scene`）。
 - **语言层（按需）**：已有大纲（或原文）→ 读 `references/language-layer.md`，输出 `language.json`（语体设计/语言构成）。默认大纲流程不加载；它不是情节分析。
 - **人味纹理层（按需）**：已有大纲（或原文），用户要“人味/生活细节/去 AI 味”时 → 读 `references/texture-layer.md`，输出 `texture.json`；草稿或生成后用 `references/anti-ai-flavor.md` 自查。
+- **按包生成 / 文本审计（按需）**：用户要求写正文或审正文时 → 读 `references/generate-text.md`（生成）或 `references/audit-text.md`（审计）；需要 chapter 层大纲与 language/texture 包。
 
-## 当前版本 v0.5.0
+## 当前版本 v0.6.0
 
-已实现：拆解全书大纲 + 生成模式三层 + 语言构成层（`language.json`）+ 人味纹理层（`texture.json`、反 AI 味清单）。`generation` 含 `premise/constraints/assumptions/layer/granularity/parent/scope`。
-未实现：按包生成正文、独立文本审计；不要声称能生成这些。
+已实现：拆解全书大纲 + 生成模式三层 + 语言构成层（`language.json`）+ 人味纹理层（`texture.json`、反 AI 味清单）+ 按包生成正文协议 + 文本审计方法。`generation` 含 `premise/constraints/assumptions/layer/granularity/parent/scope`。
+未实现：独立的自动续写 CLI、语料切分与统计脚本、CI/盲测（v0.7.0）；不要声称有这些工具。
 
 ## 拆解工作流（最短版）
 
@@ -65,6 +67,13 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 3. 生成/审校草稿时读 `references/anti-ai-flavor.md` 的清单自查，不要把清单原文塞进 `texture.json`。
 4. 运行 `python scripts/validate_texture.py --texture <texture.json>`；拆解加 `--source`，生成用同目录 outline 校验锚点；修到无错误、无警告。
 
+## 按包生成 / 文本审计（按需）
+
+1. 用户要写正文：读 `references/generate-text.md`，需要 chapter 层 outline、`language.json`、`texture.json`；先出场景卡，再写正文。
+2. 输出正文到用户指定文件（例 `drafts/ch01.md`），另写 `generation-brief.md` 记录目标、预算、使用的包与偏离；不要把分析写进正文。
+3. 写后按 `references/anti-ai-flavor.md` 自查；需要独立检查时读 `references/audit-text.md`，生成 `audit-report.md`，修 high/medium 后重审。
+4. 默认不自动生成正文、不启动文本审计；这两步只在用户明确要求时做。
+
 ## 硬性规则
 
 - **拆解不编造**：没有原文依据的不写，推断用“可能/暗示/据……”并降 `confidence`；`high` 只用于直接可核对的事件。
@@ -87,6 +96,8 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 | `references/language-layer.md` | 语言构成/语体层（按需） |
 | `references/texture-layer.md` | 人味纹理层（按需） |
 | `references/anti-ai-flavor.md` | 写草稿/审校时查反 AI 味（按需） |
+| `references/generate-text.md` | 用户要求按包写正文时 |
+| `references/audit-text.md` | 用户要求正文审计时 |
 | `references/audit-outline.md` | 仅做独立复核时 |
 | `templates/outline.json`、`templates/manifest.yaml` | 写产物时（小模板） |
 | `templates/language.json` | 写 `language.json` 时 |
@@ -98,3 +109,4 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 | `scripts/validate_language.py` | 写完 `language.json` 后运行 |
 | `scripts/validate_texture.py` | 写完 `texture.json` 后运行 |
 | `examples/` | 仅在不熟悉格式或用户要示例时 |
+| `examples/generated-demo-text/` | 仅需要按包生成/审计示例时 |
