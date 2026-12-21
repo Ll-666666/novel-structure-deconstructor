@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-21
+
+### Changed
+
+- 省 token：`SKILL.md` 大幅精简，只保留模式路由、最短工作流、硬性规则与资源地图。
+- 默认不再预读 `schemas/outline.schema.json`、全部 examples 或校验脚本源码；改用小模板，validator 报错时再局部查 schema。
+- 独立复核默认关闭：先自检 + 运行 validator；仅在用户要求、长篇或高风险事实密集时启用 `references/audit-outline.md`。
+- 拆解参考拆成两份：`references/deconstruct-outline.md` 为精简核心（默认读），原完整版保留在 `references/deconstruct-outline-full.md`（需要时局部查）。
+
 ## [0.3.0] - 2026-12-20
 
 ### Added

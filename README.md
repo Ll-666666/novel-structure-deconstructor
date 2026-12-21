@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.3.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式），并支持分层生成协议的第一、二、三层。拆解模式完成 0.1.0–0.1.3 的契约加固；生成模式第一层 `global`（一句话 → 全书大纲），第二层 `volume`（由全局大纲展开一卷 → 卷内章纲），第三层 `chapter`（由卷内章纲展开一章 → 单章场景构成）。语言构成、人味纹理与按包生成正文仍未实现。
+> **当前状态：v0.3.1（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式），并支持分层生成协议的第一、二、三层。拆解模式完成 0.1.0–0.1.3 的契约加固；生成模式第一层 `global`（一句话 → 全书大纲），第二层 `volume`（由全局大纲展开一卷 → 卷内章纲），第三层 `chapter`（由卷内章纲展开一章 → 单章场景构成）。语言构成、人味纹理与按包生成正文仍未实现。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.3.0）
+## 当前能力（v0.3.1）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -28,11 +28,18 @@
 - 强制的“事实/推断/评价/未知”标注纪律，防止把未明示的后果、因果、人物信念写成事实；解释性字段使用 `medium`/`low` 置信度；
 - 附带 `scripts/validate_outline.py`，可对 schema、锚点映射、setup 条件、知情人字段做机械校验。
 - 校验脚本还会提示用分号/多句打包的 `information.fact`；方法与风险复核要求公开事件与人物内心状态分开、旁观者不因在场被写成知情者。
-- 提供 `references/audit-outline.md`：独立复核清单与提示词，建议草稿完成后另起只读审查者核对引语、终章、fact 单命题、known_by、字数与锚点。
+- 提供 `references/audit-outline.md`：可选的独立复核清单与提示词；仅在用户要求、长篇或高风险时另起只读审查者核对引语、终章、fact 单命题、known_by、字数与锚点。
 - 支持 `source_type=generated`：根据一句话设定生成全书大纲层，记录用户约束与 AI 假设，见 `references/generate-outline.md`。
 - 生成模式带 `generation.layer` / `granularity`：长篇先做 `global + volume` 骨架，短篇可 `global + chapter`，为后续分层扩展预留。
 - 第二层 `volume`：由第一层全局大纲展开指定卷/部为卷内章纲（`granularity=chapter`），并记录 `parent` / `scope`。
 - 第三层 `chapter`：由第二层卷内章纲展开指定一章为单章场景构成（`granularity=scene`）。
+
+## 省 token 读取策略（v0.3.1）
+
+- `SKILL.md` 只保留模式路由、最短工作流、硬性规则与资源地图。
+- 默认只读当前模式的一份参考 + 小模板；**不预读整份 schema、全部示例或校验脚本源码**。validator 报错或字段约束不确定时再局部查 schema。
+- 拆解默读精简版 `references/deconstruct-outline.md`；完整细节保留在 `references/deconstruct-outline-full.md`，需要时再查。
+- 独立复核默认关闭：先自检 + 运行 validator；仅用户要求、长篇或高风险事实密集时再启用。
 
 ## 安装（DeepSeek Harness）
 
@@ -81,7 +88,8 @@ novel-structure-deconstructor/
 ├─ CHANGELOG.md
 ├─ .gitignore
 ├─ references/
-│  ├─ deconstruct-outline.md        # 大纲层方法与字段定义
+│  ├─ deconstruct-outline.md        # 拆解精简核心（默认读）
+│  ├─ deconstruct-outline-full.md   # 拆解完整版（按需局部查）
 │  ├─ generate-outline.md           # 生成模式（一句话 → 大纲）方法
 │  └─ audit-outline.md              # 独立复核清单与提示词
 ├─ schemas/
@@ -110,6 +118,7 @@ novel-structure-deconstructor/
 | v0.1.5 | 第一层正式化：`generation.layer`/`granularity`，长篇按卷/部粒度，短篇按章节粒度；分层生成协议第一层 |
 | v0.2.0 | 第二层：`layer=volume`，由全局大纲展开一卷为卷内章纲；新增 `parent`/`scope`；示例 `generated-demo-volume` |
 | v0.3.0 | 第三层：`layer=chapter`，由卷内章纲展开一章为单章场景构成；示例 `generated-demo-chapter` |
+| v0.3.1 | 省 token：SKILL 精简、默认不读 schema、不启用独立复核；拆解参考拆分精简版与完整版 |
 | v0.4.0 | 语言构成、人味纹理、反 AI 味清单、生成协议与自检清单、语料切分与统计脚本、校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
 | v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
 

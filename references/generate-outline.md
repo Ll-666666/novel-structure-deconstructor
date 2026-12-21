@@ -1,13 +1,15 @@
-# 大纲层生成方法（v0.3.0）
+# 大纲层生成方法（v0.3.1）
 
 这份文档负责 **生成模式**：把用户的一句话设定扩写为可执行的**全书大纲层** Novel Pack。它与拆解模式共用 `outline.json`，但方向相反：拆解是从已有文本提取，生成是从设定补全。
+
+省 token：按 `templates/outline.json` 的字段骨架写，不要预读整份 schema；写完运行 validator，报错再局部查 schema。独立复核默认不做，用户要求或高风险时再做。
 
 ## 0. 何时使用
 
 - 用户说“根据这句话/这个点子生成一份大纲/结构”时，使用本模式。
 - 用户提供已有小说全文/梗概/笔记并要求“拆解”时，使用 `references/deconstruct-outline.md`，不要混用。
 
-生成模式输出的是**全书大纲层**，不是正文，也不是逐章细纲。逐章/场景层（章纲）在后续版本实现。
+生成模式分三层输出：全书大纲（global）、卷内章纲（volume）、单章场景（chapter）；都不是正文。
 
 ## 1. 输入契约
 
@@ -27,7 +29,7 @@
 
 复用拆解模式的 `outline.json`，但语义如下：
 
-生成模式是**分层生成协议**的第一层：`generation.layer` 应为 `global`（全书大纲骨架）。`generation.granularity` 表示本层计划粒度：
+生成模式是**分层生成协议**。`generation.layer` 表示当前层（global/volume/chapter）；`generation.granularity` 表示本层计划粒度：
 
 - 长篇优先用 `volume`：`source_map` 列计划卷/部（`p01…`），先不定死每一章；
 - 短篇或已经能确定章节时用 `chapter`：`source_map` 列 `ch01…`；
@@ -50,7 +52,7 @@
 | `transferable_rules` | 提炼可迁移写法 | **本作要执行的结构机制**；`apply`/`avoid`/`scope` 照写，`evidence` 指向计划章节 |
 | `coverage` | 源覆盖范围 | 计划范围：`units_total` 是计划总章数，`units_read` 是已展开到章节级锚点的单元，`limitations` 写尚未展开/未定部分 |
 
-`confidence` 在生成模式表示**设计确定度**：`high` 为用户要求或已敲定，`medium` 为拟定方案，`low` 为待定/可选。`characters`/`transferable_rules`/`themes`/`motifs` 仍使用 `interpretive_confidence`（`medium`/`low`）。
+`confidence` 在生成模式表示**设计确定度**：`high` 为用户要求或已敲定，`medium` 为拟定方案，`low` 为待定/可选。`characters`/`transferable_rules`/`themes`/`motifs` 的 `confidence` 用 `medium`/`low`。
 
 ## 3. 工作流
 
@@ -61,7 +63,7 @@
 5. **定转折点**：按结构排 3–7 个方向性变化，每个都改变目标/风险/关系。
 6. **种伏笔与信息差**：填 `ledgers.setups` 与 `ledgers.information`，让悬念、反转、误会可追踪。
 7. **定主题与意象**：写 `themes`、`motifs`，与结构/人物/结局互相咬合。
-8. **自检 + 独立复核**：内部一致、无矛盾、伏笔有回收、结局回答主线问题；跑 `scripts/validate_outline.py`；再按 `references/audit-outline.md` 独立复核（生成模式侧重约束遵守与内部自洽，不查“原文依据”）。
+8. **自检 + validator**：内部一致、无矛盾、伏笔有回收、结局回答主线问题；跑 `scripts/validate_outline.py`。独立复核仅在用户要求或高风险时按 `references/audit-outline.md` 做。
 
 ## 4. 硬性规则
 
@@ -85,7 +87,7 @@
 - [ ] `themes`/`motifs` 与结构、人物、结局咬合，不是装饰。
 - [ ] `ending` 回答主线问题或明确开放；主线 `resolution` 与 `ending` 一致。
 - [ ] 规则/人物/主题/母题使用 `interpretive_confidence`；生成锚点全部可校验。
-- [ ] 已运行 `scripts/validate_outline.py` 且无错误/警告；已做独立复核。
+- [ ] 已运行 `scripts/validate_outline.py` 且无错误/警告；如启用独立复核已处理其问题。
 
 ## 6. 最小示例
 
@@ -96,7 +98,7 @@
 1. 用一句话生成全局大纲，`generation.layer=global`、`generation.granularity=volume`；`source_map` 只列卷/部，`parts` 按“起承转合/大幕”划分，`turning_points` 只放会改变全书方向的关键转折。
 2. 把核心人物、主线/支线、核心伏笔、主题、意象、结局和节律趋势定下，不要在这一层填逐章细节。
 3. 在 `coverage.limitations` 写明“第一层只到卷/部，未展开到章级”。
-4. 后续再对每卷单独生成 `layer=volume`（卷内骨架），最后再逐章 `layer=chapter`；每次生成都做一次独立复核，最后全局交叉校验一致性。
+4. 后续再对每卷单独生成 `layer=volume`（卷内骨架），最后再逐章 `layer=chapter`；独立复核默认不做，高风险或用户要求时再做，最后全局交叉校验一致性。
 
 ## 8. 第二层：卷内大纲（volume）
 
@@ -111,7 +113,7 @@
 3. 展开到**章纲粒度**：每章有功能与事件推进，但不做到场景/对白级；`structure.parts` 描述本卷内部节拍，`turning_points` 放本卷关键转折，`arcs` 放本卷主线/支线。
 4. 只继承上层已锁定的设定，不要在本卷擅自推翻；需要修改时写进 `assumptions`/`open_questions`。
 5. 本卷结束点要与上层大纲一致，并写清进入下一卷的钩子；`ending` 是“本卷收束”，不是全书结局。
-6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、锚点自洽；再做一次独立复核。
+6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、锚点自洽；如启用独立复核再做。
 
 示例见 `examples/generated-demo-volume/`（把第一层第一卷展开为三章章纲）。
 
@@ -128,6 +130,6 @@
 3. 展开到**场景粒度**：每场有功能、推进与出入钩子；`structure.parts` 描述本章内部节拍，`turning_points` 放本章关键转折，`arcs` 放本章微型弧线。
 4. `rhythm.unit_type=scene`，按场景采样；`ending` 是“本章收束 + 章末钩子”，不是全书结局。
 5. 只继承上层锁定设定；需要修改时写进 `assumptions`/`open_questions`。
-6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、场景锚点自洽；再做一次独立复核。
+6. 校验：`source_type=generated`、`total_words=null`、`generation` 元数据齐全、场景锚点自洽；如启用独立复核再做。
 
 示例见 `examples/generated-demo-chapter/`（把第一章「剑醒」展开为三场场景构成）。
