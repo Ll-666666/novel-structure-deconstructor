@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "novel-language-pack.schema.json",
-  "title": "Novel Language Pack v0.1.0",
+  "$comment": "Schema frozen for v1.0.0. Backward-incompatible changes require 2.0.0.",
+  "title": "Novel Language Pack v1.0.0",
   "description": "语言构成层的输出契约（language.json）。记录可执行的语体机制：每条机制有可观察描述、证据锚点、写新文本时怎么用、避免什么；不是形容词堆砌，也不是原文摘抄。",
   "type": "object",
   "additionalProperties": false,
@@ -18,7 +19,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "1.0.0"
     },
     "layer": {
       "const": "language"

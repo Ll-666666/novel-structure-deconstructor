@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/novel-structure-deconstructor/schemas/outline.schema.json",
-  "title": "Novel Outline Pack v0.7.1",
+  "$comment": "Schema frozen for v1.0.0. Backward-incompatible changes require 2.0.0.",
+  "title": "Novel Outline Pack v1.0.0",
   "description": "全书大纲层的机器可读输出契约。锚点格式：p01、ch01、ch01-s02；无章节的梗概/摘要/笔记用 src01。synopsis/notes 输入必须提供 source_map；full-text 输入必须提供 ending、themes、motifs；generated 输入必须提供 generation、source_map、ending、themes、motifs。",
   "type": "object",
   "additionalProperties": false,
@@ -20,7 +21,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.7.1"
+      "const": "1.0.0"
     },
     "book": {
       "type": "object",

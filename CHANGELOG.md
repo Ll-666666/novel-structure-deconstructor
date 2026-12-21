@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
+### Added
+
+- `INSTALL.md`: DSH install paths (Windows PowerShell / macOS / Linux), verification, quick-start prompts, update notes.
+- `CONTRIBUTING.md`: local checks, example requirements, validator rules, versioning/schema-freeze policy, PR checklist.
+- `README.en.md`: English overview of capabilities, installation, usage, validation, repository layout, limitations.
+- `VERSION` file (`1.0.0`).
+
+### Changed
+
+- **Schema freeze**: `outline`, `language`, and `texture` schemas now declare version `1.0.0`; package version and all templates/examples updated to `1.0.0`.
+- `SKILL.md`/README status moved to v1.0.0 stable; validators updated for schema version `1.0.0`.
+- `README` links to English/install/contributing docs and records the stability policy.
+
 ## [0.7.1] - 2026-12-21
 
 ### Added

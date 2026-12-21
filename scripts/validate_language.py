@@ -116,8 +116,8 @@ def validate(obj):
         if k not in TOP_KEYS:
             add(errors, f"$.{k}", "additional property is not allowed")
 
-    if obj.get("schema_version") != "0.1.0":
-        add(errors, "$.schema_version", "must be '0.1.0'")
+    if obj.get("schema_version") != "1.0.0":
+        add(errors, "$.schema_version", "must be '1.0.0'")
     if obj.get("layer") != "language":
         add(errors, "$.layer", "must be 'language'")
 

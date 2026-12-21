@@ -1,4 +1,4 @@
-# 语言构成层（language · v0.7.1）
+# 语言构成层（language · v1.0.0）
 
 这一层输出 `language.json`：把“语感”拆成**可执行的写作机制**。不是“文笔细腻/语言优美”这类形容词，也不是原文摘抄。只在用户要求“提炼文风/语言构成/语体”，或后面要按包写正文时加载；默认大纲流程不必读本文件。
 
@@ -10,7 +10,7 @@
 
 ## 2. 输出契约字段
 
-- `schema_version: "0.1.0"`、`layer: "language"`。
+- `schema_version: "1.0.0"`、`layer: "language"`。
 - `book: {slug,title,author,language,source_type}`；`scope: {unit,anchors,note?}`，`unit` 用 `book/volume/chapter/scene/sample`。
 - `coverage: {units_total,units_read,unread_or_unverified,limitations}`；真实覆盖范围。
 - `summary`：1–3 句语体主命题，具体说“叙述怎么做、句法/对白/意象如何配合”。

@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "novel-texture-pack.schema.json",
-  "title": "Novel Texture Pack v0.1.0",
+  "$comment": "Schema frozen for v1.0.0. Backward-incompatible changes require 2.0.0.",
+  "title": "Novel Texture Pack v1.0.0",
   "description": "人味纹理层的输出契约（texture.json）。记录让文本有生活感和人物毛边的可执行机制；每条有观察、证据、怎么用、避免什么。反 AI 味检查用 references/anti-ai-flavor.md，不在本文件内重复。",
   "type": "object",
   "additionalProperties": false,
@@ -17,7 +18,7 @@
     "open_questions"
   ],
   "properties": {
-    "schema_version": { "const": "0.1.0" },
+    "schema_version": { "const": "1.0.0" },
     "layer": { "const": "texture" },
     "book": {
       "type": "object",

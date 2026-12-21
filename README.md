@@ -2,7 +2,9 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.7.1（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）、**按包生成正文/文本审计协议**，以及语料切分/统计脚本、示例校验套件、GitHub Actions CI、多类型示例与盲测协议。实际盲测跑分尚未完成。
+> **当前状态：v1.0.0（稳定 · schema 冻结）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）、**按包生成正文/文本审计协议**，以及语料切分/统计脚本、示例校验套件、GitHub Actions CI、多类型示例与盲测协议。实际盲测跑分尚未完成。
+
+[English README](README.en.md) · [安装指南](INSTALL.md) · [贡献指南](CONTRIBUTING.md)
 
 ## 它解决什么问题
 
@@ -15,7 +17,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.7.1）
+## 当前能力（v1.0.0）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -122,7 +124,11 @@ python scripts/check_examples.py
 novel-structure-deconstructor/
 ├─ SKILL.md                         # skill 入口：模式路由、工作流、硬性规则
 ├─ README.md
+├─ README.en.md                     # English overview
+├─ INSTALL.md                       # 安装与快速使用
+├─ CONTRIBUTING.md                  # 贡献、校验与版本规则
 ├─ CHANGELOG.md
+├─ VERSION                          # 1.0.0
 ├─ .gitignore
 ├─ references/
 │  ├─ deconstruct-outline.md        # 拆解精简核心（默认读）
@@ -180,7 +186,11 @@ novel-structure-deconstructor/
 | v0.6.0 | 按包生成正文协议 + 反 AI 味自查 + 独立文本审计方法；示例 `generated-demo-text` |
 | v0.7.0 | 语料切分与统计脚本、示例校验套件、校验脚本增强、GitHub Actions |
 | v0.7.1 | 多类型示例（科幻、都市情感）+ 盲测协议/评分表；实际盲测跑分待做 |
-| v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
+| v1.0.0 | 当前稳定版：schema 冻结在 1.0.0；`INSTALL.md`、`CONTRIBUTING.md`、`README.en.md` |
+
+## 版本与 schema 冻结
+
+v1.0.0 起，`outline`、`language`、`texture` 三个 schema 冻结在 **1.0.0**：不再改名或删除既有字段。兼容性的可选字段新增走次版本；破坏性改动需等 2.0.0。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可协议
 
