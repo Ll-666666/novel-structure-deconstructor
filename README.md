@@ -2,7 +2,7 @@
 
 一个给 AI Agent 用的 skill：把小说拆成可迁移的结构、章法、语言与人味约束，输出可以直接喂给写作 AI 的 **Novel Pack**，而不是只能给人看的读书笔记。
 
-> **当前状态：v0.6.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）与**按包生成正文/文本审计协议**。这些层都按需加载；独立自动续写 CLI、语料统计与 CI 尚未实现。
+> **当前状态：v0.7.0（开发中）** — 已实现「全书大纲」层（拆解 + 生成两个模式，生成含第一、二、三层）、**语言构成层**（`language.json`）、**人味纹理层**（`texture.json` + 反 AI 味清单）、**按包生成正文/文本审计协议**，以及语料切分/统计脚本、示例校验套件与 GitHub Actions CI。多类型示例与盲测对比尚未完成。
 
 ## 它解决什么问题
 
@@ -15,7 +15,7 @@
 
 最终目标：另一个 AI 只拿到 Novel Pack，就能按同一套结构约束与语感约束写新文本；人类也可以用它审校 AI 生成内容里的“AI 味”。
 
-## 当前能力（v0.6.0）
+## 当前能力（v0.7.0）
 
 - 从全文、分章文本、梗概或笔记中拆出**全书大纲**；
 - 输出 `manifest.yaml` 和机器可读的 `outline.json`；
@@ -39,6 +39,8 @@
 - 按包生成协议：`references/generate-text.md`，用 chapter 层 `outline.json` + `language.json` + `texture.json` 写正文，输出 `drafts/ch01.md` 与 `generation-brief.md`。
 - 文本审计：`references/audit-text.md`，独立检查场景目标、POV/知识边界、约束、语言/人味执行度与反 AI 味，按高/中/低输出 `audit-report.md`。
 - 示例：`examples/generated-demo-text/`（用现有包写成的第一章草稿、生成简报与自查报告）。
+- 语料工具：`scripts/split_corpus.py` 按 Markdown 标题切章并生成 `chapters.json` / `corpus_stats.json`；`scripts/text_stats.py` 统计汉字数、段落、对白比例与句长分布。
+- 示例校验套件：`scripts/check_examples.py` 一次校验全部 outline/language/texture 示例并做工具 smoke test；`.github/workflows/validate.yml` 在 push/PR 时运行。
 
 ## 省 token 读取策略（v0.3.1）
 
@@ -99,6 +101,13 @@ python scripts/validate_outline.py --outline packs/<book-slug>/outline.json
 python scripts/validate_language.py --language packs/<book-slug>/language.json --source <源文件>
 
 python scripts/validate_texture.py --texture packs/<book-slug>/texture.json --source <源文件>
+
+# 语料切分与统计（可选）
+python scripts/split_corpus.py --source source.md --out-dir packs/<book-slug>/split
+python scripts/text_stats.py --text examples/generated-demo-text/ch01.md
+
+# 一次校验全部示例（改动后自检）
+python scripts/check_examples.py
 ```
 
 如能提供章节表或让 `outline.json` 带 `source_map`，脚本还会检查锚点是否存在；没有这两者时，仍会检查 schema、锚点格式与账本一致性。脚本不能替代内容核对（说话场合、时间线、主题/意象是否误读仍需人工/Agent 复核）。
@@ -135,7 +144,11 @@ novel-structure-deconstructor/
 ├─ scripts/
 │  ├─ validate_outline.py           # outline.json 校验
 │  ├─ validate_language.py          # language.json 校验
-│  └─ validate_texture.py           # texture.json 校验
+│  ├─ validate_texture.py           # texture.json 校验
+│  ├─ split_corpus.py               # 按 Markdown 标题切章 + chapters.json + 语料统计
+│  ├─ text_stats.py                 # 正文/语料机械统计
+│  └─ check_examples.py             # 全示例校验 + 工具 smoke test
+├─ .github/workflows/validate.yml   # CI：编译脚本 + 校验全部示例
 └─ examples/
    ├─ original-demo/                # 拆解示例：原文 + 大纲层产物
    ├─ generated-demo/               # 生成第一层示例：一句话设定 + 全书大纲
@@ -160,7 +173,8 @@ novel-structure-deconstructor/
 | v0.4.0 | 语言构成层：`language.json`（拆解/生成）、`validate_language.py`、示例；按需加载 |
 | v0.5.0 | 人味纹理层：`texture.json`（拆解/生成）、`validate_texture.py`、反 AI 味清单 |
 | v0.6.0 | 按包生成正文协议 + 反 AI 味自查 + 独立文本审计方法；示例 `generated-demo-text` |
-| v0.7.0 | 语料切分与统计脚本、校验脚本增强、GitHub Actions、多类型示例与盲测对比 |
+| v0.7.0 | 语料切分与统计脚本、示例校验套件、校验脚本增强、GitHub Actions |
+| v0.7.1 | 多类型示例与盲测对比 |
 | v1.0.0 | 冻结 schema、安装指南、贡献指南、英文 README |
 
 ## 许可协议

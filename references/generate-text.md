@@ -1,4 +1,4 @@
-# 按包生成正文（generate-text · v0.6.0）
+# 按包生成正文（generate-text · v0.7.0）
 
 按包生成：把 Novel Pack（`outline.json` + `language.json` + `texture.json`）当约束写正文。它不凭空发明情节，不复制原文，也不把清单原样塞进正文。**只在用户明确要求写正文时加载本文件**；默认大纲/语言/纹理流程不用读。
 
@@ -19,6 +19,8 @@
 - 正文写入用户指定文件，例如 `drafts/ch01.md`；文件只放标题、必要的场景分隔和正文，不放分析。
 - 另写一个简短的 `generation-brief.md`（或用户指定名）记录：目标锚点、预算、使用的包文件、刻意偏离/未定项。不要把包内容整段复制进去。
 - 若用户要求审计，交给 `references/audit-text.md` 生成 `audit-report.md`；生成者不要自己宣布审计通过。
+
+字数/句长/对白比例可用 `python scripts/text_stats.py --text <draft.md>` 做机械统计（不是质量评判）。
 
 ## 3. 工作流
 

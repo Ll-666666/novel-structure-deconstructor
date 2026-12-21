@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate an outline.json against outline.schema.json (subset used by it),
 check anchor existence when source_map/--chapters is available, and run the
-extra semantic checks added in v0.1.1–v0.6.0 (including fact-atomicity warnings).
+extra semantic checks added in v0.1.1–v0.7.0 (including fact-atomicity warnings).
 
 Usage:
   python validate_outline.py --outline <outline.json> [--schema <schema.json>] [--chapters <chapters.json>]

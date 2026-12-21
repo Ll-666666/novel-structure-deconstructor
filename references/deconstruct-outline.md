@@ -1,4 +1,4 @@
-# 全书大纲层拆解方法（精简核心 · v0.6.0）
+# 全书大纲层拆解方法（精简核心 · v0.7.0）
 
 默认读这一份即可。需要更细的推理示例、字段边界或完整核对说明时，再局部查 `deconstruct-outline-full.md`。
 
@@ -15,6 +15,7 @@
 - `source_map`：`{anchor,label}` 列表。`synopsis`/`notes` 必须有；`src` 单元全部映射。full-text 可选，用于标题/来源说明。
 - `coverage`：`units_total`、`units_read`（真实读过的单元）、`unread_or_unverified`、`limitations`。不能把未读写成已读。
 - 上下文装不下：分卷/分章读；维护读完的单元清单，再全局汇总。
+- 源文有 Markdown 标题但还没有章节表时，可运行 `python scripts/split_corpus.py --source <source.md> --out-dir <dir>`，生成 `chapters.json`、`chapters/*.md` 与 `corpus_stats.json`；没有 Markdown 标题就请用户提供章节表。
 
 ## 2. 两遍阅读
 

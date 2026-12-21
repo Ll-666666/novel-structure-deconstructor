@@ -30,10 +30,10 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 - **人味纹理层（按需）**：已有大纲（或原文），用户要“人味/生活细节/去 AI 味”时 → 读 `references/texture-layer.md`，输出 `texture.json`；草稿或生成后用 `references/anti-ai-flavor.md` 自查。
 - **按包生成 / 文本审计（按需）**：用户要求写正文或审正文时 → 读 `references/generate-text.md`（生成）或 `references/audit-text.md`（审计）；需要 chapter 层大纲与 language/texture 包。
 
-## 当前版本 v0.6.0
+## 当前版本 v0.7.0
 
-已实现：拆解全书大纲 + 生成模式三层 + 语言构成层（`language.json`）+ 人味纹理层（`texture.json`、反 AI 味清单）+ 按包生成正文协议 + 文本审计方法。`generation` 含 `premise/constraints/assumptions/layer/granularity/parent/scope`。
-未实现：独立的自动续写 CLI、语料切分与统计脚本、CI/盲测（v0.7.0）；不要声称有这些工具。
+已实现：拆解全书大纲 + 生成模式三层 + 语言构成层（`language.json`）+ 人味纹理层（`texture.json`、反 AI 味清单）+ 按包生成正文协议 + 文本审计方法 + 语料切分/统计脚本 + 示例校验套件与 CI。`generation` 含 `premise/constraints/assumptions/layer/granularity/parent/scope`。
+未实现：独立的自动续写 CLI、多类型示例与盲测对比；不要声称有这些。
 
 ## 拆解工作流（最短版）
 
@@ -108,5 +108,8 @@ description: 拆解小说结构、提炼写法、语体与人味纹理，或根�
 | `scripts/validate_outline.py` | 写完产物后运行（不必读源码） |
 | `scripts/validate_language.py` | 写完 `language.json` 后运行 |
 | `scripts/validate_texture.py` | 写完 `texture.json` 后运行 |
+| `scripts/split_corpus.py` | 源文有 Markdown 标题、需要切章并生成 chapters.json 时（可选） |
+| `scripts/text_stats.py` | 需要正文/语料的机械字数、对白比例、句长统计时 |
+| `scripts/check_examples.py` | 改动了示例/校验脚本后做本地自检（可选） |
 | `examples/` | 仅在不熟悉格式或用户要示例时 |
 | `examples/generated-demo-text/` | 仅需要按包生成/审计示例时 |

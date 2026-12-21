@@ -1,5 +1,5 @@
 # Novel Pack 清单（生成示例）
-pack_version: "0.6.0"
+pack_version: "0.7.0"
 book:
   slug: "jian-yu"
   title: "剑语"
@@ -13,7 +13,7 @@ deconstruction:
   layers_done: ["outline", "language", "texture"]
   layers_planned: ["chapters", "scenes"]
   schema_versions:
-    outline: "0.6.0"
+    outline: "0.7.0"
     language: "0.1.0"
     texture: "0.1.0"
   generated_at: "2026-12-20"

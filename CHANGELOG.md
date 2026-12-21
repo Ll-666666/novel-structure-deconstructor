@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-21
+
+### Added
+
+- `scripts/split_corpus.py`：按 Markdown 标题切章，输出 `chapters.json`、`chapters/*.md` 与 `corpus_stats.json`。
+- `scripts/text_stats.py`：字数（含扩展区汉字）、段落、对白比例、句长分布、标点等机械统计。
+- `scripts/check_examples.py`：一次校验全部 outline/language/texture 示例，并做切分/统计工具 smoke test。
+- `.github/workflows/validate.yml`：push/PR 自动编译脚本、运行全部示例校验。
+
+### Changed
+
+- `SKILL.md` 与 README 增加辅助脚本说明；`generate-text.md`/`audit-text.md`/拆解精简核心增加统计或切章用法。
+- `outline.schema.json` / `pack_version` 升至 `0.7.0`；模板、示例与文档版本同步。
+- 路线图：v0.7.0 为工具与 CI；多类型示例/盲测移至 v0.7.1。
+
 ## [0.6.0] - 2026-12-21
 
 ### Added
