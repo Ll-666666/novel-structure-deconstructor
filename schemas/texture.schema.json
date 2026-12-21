@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "novel-texture-pack.schema.json",
+  "title": "Novel Texture Pack v0.1.0",
+  "description": "人味纹理层的输出契约（texture.json）。记录让文本有生活感和人物毛边的可执行机制；每条有观察、证据、怎么用、避免什么。反 AI 味检查用 references/anti-ai-flavor.md，不在本文件内重复。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "layer",
+    "book",
+    "scope",
+    "coverage",
+    "summary",
+    "markers",
+    "do_not_copy",
+    "open_questions"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "layer": { "const": "texture" },
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "title", "language", "source_type"],
+      "properties": {
+        "slug": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "author": { "type": ["string", "null"] },
+        "language": { "type": "string", "minLength": 2 },
+        "source_type": {
+          "enum": ["full-text", "partial-text", "synopsis", "notes", "generated"]
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "anchors"],
+      "properties": {
+        "unit": { "enum": ["book", "volume", "chapter", "scene", "sample"] },
+        "anchors": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/anchor" }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["units_total", "units_read", "unread_or_unverified", "limitations"],
+      "properties": {
+        "units_total": { "type": ["integer", "null"], "minimum": 0 },
+        "units_read": { "type": "array", "items": { "$ref": "#/$defs/anchor" } },
+        "unread_or_unverified": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "description": "1–3 句：这本小说/这个故事的人味来自哪些具体机制；不要写“真实、生动、有烟火气”这类空词。"
+    },
+    "markers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "observation", "evidence", "apply", "avoid", "confidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^tex\\d{2,}$" },
+          "name": { "type": "string", "minLength": 2 },
+          "observation": {
+            "type": "string",
+            "minLength": 8,
+            "description": "在文本中观察到的具体毛边：生活细节、无效信息、口气、答非所问、工序、矛盾、留白等。"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/anchor" }
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "可选：短原文例证（≤240 字符），必须逐字可查；不能长段摘抄。generated 模式通常省略。"
+          },
+          "apply": {
+            "type": "string",
+            "minLength": 8,
+            "description": "写新文本时具体怎么制造这种毛边/人味，不要用形容词替代动作。"
+          },
+          "avoid": {
+            "type": "string",
+            "minLength": 4,
+            "description": "不要硬塞、用力过猛或复制原文特定内容。"
+          },
+          "confidence": { "$ref": "#/$defs/interpretive_confidence" }
+        }
+      }
+    },
+    "do_not_copy": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 4 },
+      "description": "使用本层时不能复制的原文句子、人物、设定、专名等。"
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "anchor": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:p\\d{2,}|ch\\d{2,}(?:-s\\d{2,})?|src\\d{2,})$",
+      "description": "稳定锚点：卷 p01、章 ch01、场 ch01-s02、无章节输入 src01。"
+    },
+    "interpretive_confidence": {
+      "enum": ["medium", "low"],
+      "description": "人味纹理判断属于解释性判断，最高 medium。"
+    }
+  }
+}

@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
+### Added
+
+- 人味纹理层：新增 `texture.json`、`schemas/texture.schema.json`、`templates/texture.json`、`scripts/validate_texture.py`。
+- `references/texture-layer.md`：从原文提炼或为大纲设计“人味”的机制（生活工序、无用动作、错位对白、小自欺、未回收物等）。
+- 反 AI 味清单：`references/anti-ai-flavor.md`，16 条可执行自查与改写方向，供生成草稿/审校时按需使用。
+- 示例：`examples/original-demo/texture.json`（按原文提取，含引文）与 `examples/generated-demo/texture.json`（生成设计）。
+
+### Changed
+
+- `SKILL.md` 增加人味纹理层路由与最短工作流；反 AI 味清单按需读，不进入默认大纲流程。
+- `outline.schema.json`/`pack_version` 升到 `0.5.0`；模板与示例版本同步。
+- 路线图：v0.5.0 为人味纹理层 + 反 AI 味清单；按包生成与独立文本审计移入 v0.6.0。
+
 ## [0.4.0] - 2026-12-21
 
 ### Added
